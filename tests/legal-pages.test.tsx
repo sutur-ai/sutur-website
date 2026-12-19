@@ -43,12 +43,18 @@ it('dates the privacy policy', () => {
 
 it.each(pages)('%s shows both phone numbers as their own dialable links, US number first', (_path, Page) => {
   const markup = renderToStaticMarkup(<Page />);
-  const us = '<a href="tel:+15194100617">+1 519 410 0617</a>';
-  const lebanon = '<a href="tel:+9613230063">+961 3 230 063</a>';
+  const us = '<a class="nowrap" href="tel:+15194100617">+1 519 410 0617</a>';
+  const lebanon = '<a class="nowrap" href="tel:+9613230063">+961 3 230 063</a>';
   expect(markup).toContain(us);
   expect(markup).toContain(lebanon);
   expect(markup.indexOf(us)).toBeLessThan(markup.indexOf(lebanon));
   expect(markup.match(/href="tel:/g)).toHaveLength(2);
+});
+
+it.each(pages)('%s keeps every phone number on one line', (_path, Page) => {
+  const links = renderToStaticMarkup(<Page />).match(/<a [^>]*href="tel:[^>]*>/g) ?? [];
+  expect(links).toHaveLength(2);
+  for (const link of links) expect(link).toMatch(/class="nowrap"/);
 });
 
 it('promises no response time on the support page', () => {

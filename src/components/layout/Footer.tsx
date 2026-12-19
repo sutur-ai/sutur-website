@@ -22,7 +22,7 @@ export function Footer() { return (
 <nav className="foot-col" aria-label="Company">
 <h3>Company</h3>
 <a href="#book">Book a demo</a>
-{SUPPORT_PHONES.map((phone) => <a key={phone} href={telHref(phone)}>{phone}</a>)}
+{SUPPORT_PHONES.map((phone) => <a key={phone} className="nowrap" href={telHref(phone)}>{phone}</a>)}
 </nav>
 </div>
 <div className="foot-base"><span>© 2026 Sutur. All rights reserved.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/support">Support</Link> · <Link href="/delete-account">Delete account</Link></span><span>Made by Sutur Inc.</span></div>

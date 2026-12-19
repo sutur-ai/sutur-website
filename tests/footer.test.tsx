@@ -8,8 +8,8 @@ import { SUPPORT_PHONES } from '../src/lib/contact';
 
 vi.stubGlobal('React', React);
 
-const US = '<a href="tel:+15194100617">+1 519 410 0617</a>';
-const LB = '<a href="tel:+9613230063">+961 3 230 063</a>';
+const US = '<a class="nowrap" href="tel:+15194100617">+1 519 410 0617</a>';
+const LB = '<a class="nowrap" href="tel:+9613230063">+961 3 230 063</a>';
 
 describe('footer phone numbers', () => {
   const markup = renderToStaticMarkup(<Footer />);
@@ -17,6 +17,11 @@ describe('footer phone numbers', () => {
     expect(markup).toContain(US);
     expect(markup).toContain(LB);
     expect(markup.match(/href="tel:/g)).toHaveLength(2);
+  });
+  it('keeps every phone number on one line', () => {
+    const links = markup.match(/<a [^>]*href="tel:[^>]*>/g) ?? [];
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toMatch(/class="nowrap"/);
   });
   it('lists the US number first', () => {
     expect(markup.indexOf(US)).toBeLessThan(markup.indexOf(LB));

@@ -12,7 +12,7 @@ export function Mail() {
 }
 
 export function Phones() {
-  return <>{SUPPORT_PHONES.map((phone, index) => <Fragment key={phone}>{index > 0 ? ' · ' : null}<a href={telHref(phone)}>{phone}</a></Fragment>)}</>;
+  return <>{SUPPORT_PHONES.map((phone, index) => <Fragment key={phone}>{index > 0 ? ' · ' : null}<a className="nowrap" href={telHref(phone)}>{phone}</a></Fragment>)}</>;
 }
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
