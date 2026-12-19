@@ -103,7 +103,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain(feature);
   });
   it('names the third parties', () => {
-    for (const name of ['OpenRouter', 'DeepSeek', 'Google Gemini', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
+    for (const name of ['OpenRouter', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
   });
   it('names every push, chat and connected-app recipient', () => {
     for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
@@ -115,6 +115,21 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toContain('at least the standard');
     expect(text).not.toMatch(/We require/);
     expect(text).toContain('We request zero data retention on these requests.');
+  });
+  it('leads with the person’s own account and keeps the starter model in one short block', () => {
+    expect(text.indexOf('<strong>Your own account.</strong>')).toBeLessThan(text.indexOf('<strong>Until you connect an account,</strong>'));
+    expect(text).toContain('under your or your organisation’s own agreement with it');
+    expect(text).toContain('that provider’s terms and privacy policy apply to it');
+    expect(text).toContain('Sutur makes no promise about how that provider handles it.');
+    expect(text).not.toMatch(/no responsibility/i);
+    expect(text).toContain('your messages go to an AI provider that Sutur uses, reached through OpenRouter');
+    expect(text).toContain('that host can be DeepSeek or another company');
+    expect(text).toContain('Pictures and documents the agent reads go to Google');
+  });
+  it('names no model or version and never says content goes only to the person’s own account', () => {
+    expect(text).not.toMatch(/V4\.1|Flash|Gemini 3|Sutur supplies/);
+    expect(text).not.toMatch(/only to your own/i);
+    expect(text).not.toMatch(/Sutur (supplies|provides) no AI/i);
   });
   it('limits encryption claims to what the code shows', () => {
     expect(text).not.toContain('Data travels encrypted');
