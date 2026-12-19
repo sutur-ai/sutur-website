@@ -1,18 +1,18 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
+import { SUPPORT_PHONES, telHref } from '../../lib/contact';
 import styles from './Legal.module.css';
 
 export const COMPANY = 'Sutur Inc.';
 export const ADDRESS = '1755 Highway 24 East, Vittoria, ON N0E 1W0, Canada';
 export const SUPPORT_EMAIL = 'g.cronkwright@sutur.ai';
-export const SUPPORT_PHONE = '+1 519 410 0617';
 
 export function Mail() {
   return <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
 }
 
-export function Phone() {
-  return <a href={`tel:${SUPPORT_PHONE.replace(/ /g, '')}`}>{SUPPORT_PHONE}</a>;
+export function Phones() {
+  return <>{SUPPORT_PHONES.map((phone, index) => <Fragment key={phone}>{index > 0 ? ' · ' : null}<a className="nowrap" href={telHref(phone)}>{phone}</a></Fragment>)}</>;
 }
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {

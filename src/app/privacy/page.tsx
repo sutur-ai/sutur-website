@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ADDRESS, COMPANY, LegalPage, Mail, Table } from '../../components/legal/LegalPage';
+import { ADDRESS, COMPANY, LegalPage, Mail, Phones, Table } from '../../components/legal/LegalPage';
 import { pageMetadata } from '../../lib/preview';
 
 export const metadata = pageMetadata({ path: '/privacy', title: 'Privacy Policy', description: 'What Sutur collects when you use it, how, why, who receives it, how long we keep it, how to withdraw consent and how to have your data deleted.' });
@@ -142,6 +142,6 @@ export default function Privacy() {
     <p>If we change this policy, we will post the new version here with a new effective date. If the change is significant, we will also tell you in the app.</p>
 
     <h2>Contact</h2>
-    <p>{COMPANY}<br />{ADDRESS}<br />Privacy: <Mail /></p>
+    <p>{COMPANY}<br />{ADDRESS}<br />Privacy: <Mail /><br />Phone: <Phones /></p>
   </LegalPage>;
 }

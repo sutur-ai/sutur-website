@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ADDRESS, COMPANY, LegalPage, Mail, Table } from '../../components/legal/LegalPage';
+import { ADDRESS, COMPANY, LegalPage, Mail, Phones, Table } from '../../components/legal/LegalPage';
 import { pageMetadata } from '../../lib/preview';
 
 export const metadata = pageMetadata({ path: '/delete-account', title: 'Delete your account', description: 'How to ask Sutur to delete your account, what is deleted, and what remains for a time.' });
@@ -66,6 +66,6 @@ export default function DeleteAccount() {
     </ul>
 
     <h2>Questions</h2>
-    <p><Mail /> · {COMPANY}, {ADDRESS}</p>
+    <p><Mail /> · <Phones /> · {COMPANY}, {ADDRESS}</p>
   </LegalPage>;
 }
