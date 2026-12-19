@@ -165,8 +165,12 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain('Sutur then stops sending new messages to AI providers from that phone. An answer that already started, your scheduled jobs and your other devices are not affected.');
     expect(text).not.toContain('Sutur then sends nothing');
   });
+  it('says on Android the agent reaches lent folders only while Sutur is open', () => {
+    expect(text).toContain('On Android, the agent reaches the folders only while Sutur is open.');
+    expect(renderToStaticMarkup(<Support />)).toContain('On Android, the agent reaches them only while Sutur is open.');
+  });
   it('names both phone apps that ask for consent', () => {
-    expect(text).toContain('the Sutur iPhone app and the Sutur Android app ask for your permission before');
+    expect(text).toContain('the Sutur iPhone app and the Sutur Android app ask for your permission before your content is first sent to an AI provider, and name the providers. You can withdraw it at any time (see below).');
   });
   it('describes Phone files as a feature an organisation may have', () => {
     expect(text).toContain('for organisations that have this feature');
@@ -207,7 +211,6 @@ describe('terms of service', () => {
   it('leaves a person’s own AI account to that provider’s terms and makes no promise for it', () => {
     expect(text).toContain('If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, that provider&rsquo;s terms'.replace('&rsquo;', '’'));
     expect(text).toContain('Sutur makes no promise about how that provider handles it.');
-    expect(text).not.toMatch(/no responsibility|not responsible/i);
     expect(text).not.toMatch(/starter|OpenRouter|DeepSeek/);
   });
   it('links to the privacy policy and the deletion page, and uses the effective date', () => {
@@ -215,6 +218,12 @@ describe('terms of service', () => {
     expect(text).toContain('href="/delete-account"');
     expect(text).toContain('update the effective date at the top');
     expect(text).not.toContain('Last updated');
+  });
+  it('keeps the draft’s sentence that Sutur is not responsible for third-party services', () => {
+    expect(text).toContain('We do not operate them. We are not responsible for those services, their availability or their content, and your use of them is governed by their own terms.');
+  });
+  it('has the page title Terms of Service', () => {
+    expect(termsMeta.title).toBe('Terms of Service');
   });
   it('uses the privacy page contact address', () => {
     expect(text).toContain(`<a href="mailto:${EMAIL}">${EMAIL}</a>`);
@@ -235,7 +244,7 @@ describe('privacy policy: the website itself', () => {
     expect(text).toContain('does not send these details to a server of ours');
     expect(text).toContain('passes those details to Calendly');
     expect(text).toContain('first and last name, country, city, phone number and work email, and, if you choose, your company and a note');
-    expect(text).toContain('own terms and privacy policy, which also cover any cookies it sets');
+    expect(text).toContain('under its own terms and privacy policy. The frame on our site does not show Calendly’s own cookie notice, so Calendly’s privacy policy, not this page, tells you what it stores on your device.');
     expect(text).toContain('To have your booking details corrected or deleted, write to');
   });
   it('names the host and runs no server code', () => {
@@ -253,7 +262,7 @@ it('says on the support and deletion pages that withdrawal is per phone and Phon
   expect(support).toContain('In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone.');
   expect(support).toContain('your scheduled jobs and your other devices are not affected');
   expect(support).not.toContain('until you agree again.</p>\n');
-  expect(support).toContain('Some organisations have this feature; yours may not.');
+  expect(support).toContain('Some organisations have this feature; yours may not. On iPhone, long-press the Sutur icon and choose <strong>Phone files</strong>. On Android the same shortcut appears once your organisation has the feature.');
   expect(support).not.toContain('It asks you before it does anything that matters');
   expect(renderToStaticMarkup(<DeleteAccount />)).toContain('turn off Phone files (if your organisation has it)');
 });

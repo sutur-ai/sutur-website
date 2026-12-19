@@ -42,7 +42,7 @@ export default function Terms() {
     <p>Sutur and its licensors own the Sutur service, the website and all related software, content and trademarks, except for your own content and the third-party services you connect. These Terms do not grant you any rights in them beyond the right to use the service.</p>
 
     <h2>Third-party services</h2>
-    <p>Sutur works alongside services operated by others. We do not operate them, and your use of them is governed by their own terms.</p>
+    <p>Sutur works alongside services operated by others. We do not operate them. We are not responsible for those services, their availability or their content, and your use of them is governed by their own terms.</p>
 
     <h2>Disclaimers</h2>
     <p>The service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. To the fullest extent permitted by law, we disclaim all warranties, whether express or implied, including fitness for a particular purpose and non-infringement. Sutur uses AI, which can produce mistakes; you are responsible for checking its work before relying on it.</p>

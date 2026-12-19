@@ -24,7 +24,7 @@ export default function Support() {
     <p>Open iOS <strong>Settings → Notifications → Sutur</strong> and allow notifications. Then open Sutur once so it can register.</p>
     <p>A notification that says only &ldquo;New activity&rdquo; means your phone couldn&rsquo;t decrypt the message. Sign out and sign in again to make new keys.</p>
     <h3>What is &ldquo;Phone files&rdquo;?</h3>
-    <p>Some organisations have this feature; yours may not. If yours does, long-press the Sutur icon and choose <strong>Phone files</strong>. There you can lend Sutur one or more folders from the Files app. The agent can work only inside those folders. If it changes or deletes a file, Sutur keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
+    <p>Some organisations have this feature; yours may not. On iPhone, long-press the Sutur icon and choose <strong>Phone files</strong>. On Android the same shortcut appears once your organisation has the feature. There you can lend Sutur one or more folders from your phone. The agent can work only inside those folders. On Android, the agent reaches them only while Sutur is open. If it changes or deletes a file, Sutur keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
     <h3>What can the agent do for me?</h3>
     <p>It works for you in chat. It can make pages, keep notes in its wiki, read and schedule your calendar, work in apps you connect, and take dictation and voice notes. For many actions it asks you first, and your own rules decide which ones it may take without asking.</p>
     <h3>Connect my own ChatGPT or Claude account.</h3>
