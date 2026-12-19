@@ -68,14 +68,14 @@ export default function Privacy() {
       {/* BEGIN starter model block. Delete this block when the starter model is removed from every seat. */}
       <li><strong>Until you connect an account,</strong> your messages go to an AI provider that Sutur uses, reached through OpenRouter. OpenRouter passes them to a host that runs the model; that host can be DeepSeek or another company. Pictures and documents the agent reads go to Google, also through OpenRouter.</li>
       {/* END starter model block */}
-      <li><strong>Voice:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server, and the audio does not leave it. If your organisation turns on hosted transcription, or you speak Lebanese Arabic, or you post a Rooms voice note and have no server of your own, the recording goes through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek. We request zero data retention on these requests.</li>
+      <li><strong>Voice:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server, and the audio does not leave it. Only three kinds of recording go through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek, with zero data retention requested: a voice note on a server with hosted transcription, dictation by a person who speaks Lebanese Arabic on such a server, and a Rooms voice note from a person with no server of their own. This holds whichever AI account you use.</li>
       <li><strong>Web search:</strong> when the agent searches the web for you, the search terms and the pages it opens go to a search provider. That is OpenAI if your organisation uses a ChatGPT account; otherwise Exa, Parallel, Firecrawl and Keenable, without your identity.</li>
       <li><strong>Consent:</strong> the Sutur iPhone app asks for your permission before your content is first sent to an AI provider, and names the providers. You can withdraw it at any time (see below).</li>
     </ul>
     <p><strong>Apple.</strong> Apple&rsquo;s push service delivers notifications to your iPhone. It receives your phone&rsquo;s push token and a notification that says only &ldquo;Sutur &ndash; New activity&rdquo;. The actual text is encrypted to a key that exists only on your phone, so neither Apple nor the push servers can read it. Apple holds a notification for up to 12 hours if your phone is off.</p>
     <p><strong>Google.</strong> Google&rsquo;s Firebase Cloud Messaging delivers notifications to the Android app. It receives your phone&rsquo;s push token and an encrypted message that only your phone can read. Google holds it for up to 12 hours if your phone is off.</p>
     <p><strong>Browser push services.</strong> If you turn on notifications in a browser, the push service of that browser (Google, Mozilla, Apple or Microsoft) receives your browser&rsquo;s push address and an encrypted message that only your browser can read.</p>
-    <p><strong>Discord and WhatsApp.</strong> If your organisation connects its agent to Discord or WhatsApp, what you and the agent write in that chat passes through that service, under its own terms.</p>
+    <p><strong>Discord and WhatsApp.</strong> If your organisation connects its agent to Discord or WhatsApp, what you and the agent write in that chat passes through that service, under its own terms. In those chats the command /moa sends a message to several AI providers: Anthropic and DeepSeek, both through OpenRouter, and OpenAI.</p>
     <p><strong>Apps you connect.</strong> If you connect another service, including a Google or Microsoft calendar, the agent sends it what your tasks need, on your instructions.</p>
     <p><strong>People in your organisation.</strong> In a room, every member can read what is posted there. An organisation administrator can remove any message. Your agent sees only what is addressed to it.</p>
     <p><strong>Required by law.</strong> We disclose data when the law requires it.</p>
@@ -90,7 +90,7 @@ export default function Privacy() {
       ['Conversations on your organisation’s agent', 'Kept until you or your organisation deletes them. You can delete a conversation at any time.'],
       ['Files you upload, files the agent saves for you, pages and the agent’s notes', 'Kept on your organisation’s agent until deleted. If you unsave a page, its version history stays on the server until it is deleted.'],
       ['Earlier versions of files the agent changes there', '7 days'],
-      ['Dictation clips', 'Deleted when the transcription finishes, whatever the outcome. Clips that are left behind are deleted within minutes.'],
+      ['Dictation clips', 'Deleted when the transcription finishes, whatever the outcome. A clip that is left behind is deleted at the next dictation on that server, if it is more than 10 minutes old.'],
       ['Rooms messages and files', 'Kept until your organisation’s administrator sets a limit in days; after that they are deleted when they pass it. A deleted message leaves only a note that it was removed.'],
       ['Rooms you delete', '30 days, so they can be restored, then erased'],
       ['Rooms uploads you did not send', 'Cleared within 25 hours'],

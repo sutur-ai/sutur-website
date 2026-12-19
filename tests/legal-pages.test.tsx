@@ -114,7 +114,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toContain('agree to protect it');
     expect(text).not.toContain('at least the standard');
     expect(text).not.toMatch(/We require/);
-    expect(text).toContain('We request zero data retention on these requests.');
+    expect(text).toContain('with zero data retention requested');
   });
   it('leads with the person’s own account and keeps the starter model in one short block', () => {
     expect(text.indexOf('<strong>Your own account.</strong>')).toBeLessThan(text.indexOf('<strong>Until you connect an account,</strong>'));
@@ -141,6 +141,19 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   it('states Rooms voice-note retention from the organisation limits', () => {
     expect(text).toContain('The audio expires when it passes your organisation’s limit for files');
     expect(text).toContain('the transcript goes with its message when it passes the limit for messages');
+  });
+  it('sends only three kinds of recording to hosted transcription, whichever AI account is used', () => {
+    expect(text).toContain('Only three kinds of recording go through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek');
+    for (const kind of ['a voice note on a server with hosted transcription', 'dictation by a person who speaks Lebanese Arabic on such a server', 'a Rooms voice note from a person with no server of their own', 'This holds whichever AI account you use.']) expect(text).toContain(kind);
+    expect(text).not.toContain('If your organisation turns on hosted transcription, or you speak');
+  });
+  it('says when a left-behind dictation clip is deleted', () => {
+    expect(text).toContain('Deleted when the transcription finishes, whatever the outcome.');
+    expect(text).toContain('deleted at the next dictation on that server, if it is more than 10 minutes old');
+    expect(text).not.toContain('within minutes');
+  });
+  it('names the providers /moa reaches in Discord and WhatsApp chats', () => {
+    expect(text).toContain('In those chats the command /moa sends a message to several AI providers: Anthropic and DeepSeek, both through OpenRouter, and OpenAI.');
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
