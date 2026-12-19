@@ -6,12 +6,12 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    const strip = page.getByRole('region', { name: 'Apps Rafic works with' });
+    const strip = page.getByRole('region', { name: 'Apps Sutur works with' });
     const rows = strip.locator(':scope > div').filter({ has: page.locator('img') });
     await expect(rows).toHaveCount(2);
     await expect(strip.locator('img')).toHaveCount(78);
     await expect(strip.getByText('Outlook', { exact: true })).toHaveCount(2);
-    await expect(strip.getByText('Any app with an API. Rafic proposes the connection, you approve it.')).toBeVisible();
+    await expect(strip.getByText('Any app with an API. Sutur proposes the connection, you approve it.')).toBeVisible();
     if (width === 1440) {
       const top = await rows.first().evaluate(element => element.getBoundingClientRect().top);
       expect(top).toBeGreaterThan(0);
@@ -76,7 +76,7 @@ for (const width of [390, 1440]) {
 test('apps roll in opposite directions and pause globally, on hover and off screen', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const strip = page.getByRole('region', { name: 'Apps Rafic works with' });
+  const strip = page.getByRole('region', { name: 'Apps Sutur works with' });
   await strip.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await expect(strip).not.toHaveClass(/idle/);

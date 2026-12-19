@@ -1,0 +1,173 @@
+import * as React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import Privacy, { metadata as privacyMeta } from '../src/app/privacy/page';
+import Support, { metadata as supportMeta } from '../src/app/support/page';
+import DeleteAccount, { metadata as deleteMeta } from '../src/app/delete-account/page';
+
+vi.stubGlobal('React', React);
+const EMAIL = 'g.cronkwright@sutur.ai';
+const pages = [
+  ['/privacy', Privacy, privacyMeta, 'Sutur Privacy Policy'],
+  ['/support', Support, supportMeta, 'Sutur support'],
+  ['/delete-account', DeleteAccount, deleteMeta, 'Delete your Sutur account'],
+] as const;
+
+describe.each(pages)('%s', (path, Page, metadata, heading) => {
+  const markup = renderToStaticMarkup(<Page />);
+  it('renders one heading, a link home and the support email', () => {
+    expect(markup.match(/<h1>/g)).toHaveLength(1);
+    expect(markup).toContain(`<h1>${heading}</h1>`);
+    expect(markup).toContain('href="/"');
+    expect(markup).toContain(`href="mailto:${EMAIL}"`);
+  });
+  it('is canonical at its own path', () => {
+    expect(metadata.alternates?.canonical).toBe(path);
+  });
+  it('leaves no placeholder or private identifier in the page text', () => {
+    expect(markup).not.toMatch(/\[[A-Z ]+\]/);
+    expect(markup).not.toMatch(/\d{2}-\d{7}/);
+    expect(markup).not.toContain('SUTUR-');
+  });
+});
+
+it('gives the business address on every page', () => {
+  for (const [, Page] of pages) expect(renderToStaticMarkup(<Page />)).toContain('1755 Highway 24 East, Vittoria, ON N0E 1W0, Canada');
+});
+
+it('dates the privacy policy', () => {
+  expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-19">');
+});
+
+it('lists the support phone as a dialable link and promises no response time', () => {
+  const markup = renderToStaticMarkup(<Support />);
+  expect(markup).toContain('href="tel:+15194100617">+1 519 410 0617</a>');
+  expect(markup).not.toMatch(/business days?/i);
+  expect(markup).not.toMatch(/we answer within/i);
+});
+
+it('tells a person to cancel a deletion by writing to support, not by replying to the confirmation email', () => {
+  const markup = renderToStaticMarkup(<DeleteAccount />);
+  expect(markup).not.toMatch(/reply to the confirmation/i);
+  expect(markup).toContain(`To cancel before then, write to <a href="mailto:${EMAIL}">${EMAIL}</a> from the email address on your account.`);
+});
+
+it('lists on the deletion page only the steps the staff runbook performs', () => {
+  const markup = renderToStaticMarkup(<DeleteAccount />);
+  expect(markup).toContain('Your chats, your files and the agent’s memory of you');
+  expect(markup).toContain('secrets store');
+  expect(markup).not.toMatch(/staff delete the copies/i);
+  expect(markup).not.toMatch(/delete the whole server/i);
+  expect(markup).toContain('Our staff do not delete these when they delete your account');
+});
+
+it('says the optional backup figures are defaults, on the privacy and deletion pages', () => {
+  for (const Page of [Privacy, DeleteAccount]) expect(renderToStaticMarkup(<Page />)).toMatch(/[Bb]y default,? 30 days off-site, plus the last 3 on the server/);
+});
+
+it('scopes the support page to the iPhone app', () => {
+  const markup = renderToStaticMarkup(<Support />);
+  expect(markup).toContain('This page describes the iPhone app.');
+  expect(markup).toContain('I don’t get notifications on my iPhone.');
+});
+
+it('explains both the in-app path and the email path to deletion', () => {
+  const markup = renderToStaticMarkup(<DeleteAccount />);
+  expect(markup).toContain('<strong>Settings › Account › Delete account</strong>');
+  expect(markup).toContain(`write to <a href="mailto:${EMAIL}">${EMAIL}</a> from the email address on your account`);
+  expect(markup).toContain('<strong>within 30 days</strong>');
+});
+
+it('names the same in-app deletion path on the privacy and support pages', () => {
+  for (const Page of [Privacy, Support]) expect(renderToStaticMarkup(<Page />)).toContain('<strong>Settings › Account › Delete account</strong>');
+});
+
+it('uses the name Sutur and never the old product name on any page', () => {
+  for (const [, Page] of pages) expect(renderToStaticMarkup(<Page />)).not.toMatch(/rafic/i);
+});
+
+describe('privacy policy (App Store guideline 5.1.1(i))', () => {
+  const text = renderToStaticMarkup(<Privacy />);
+  it.each([
+    'What we collect and why',
+    'How we collect it',
+    'How we use it',
+    'Who receives your data',
+    'How long we keep it',
+    'Withdrawing consent and controlling your data',
+    'Deleting your account',
+  ])('has the section %s', (heading) => {
+    expect(text).toContain(`<h2>${heading}</h2>`);
+  });
+  it.each(['Rooms', 'Calendar', 'Pages', 'The agent’s notes', 'Dictation and voice notes', 'Phone files', 'Connected apps', 'ChatGPT or Claude plan', 'Notification details'])('covers %s in what we collect', (feature) => {
+    expect(text).toContain(feature);
+  });
+  it('names the third parties', () => {
+    for (const name of ['OpenRouter', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
+  });
+  it('names every push, chat and connected-app recipient', () => {
+    for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
+    expect(text).not.toContain('with anyone else');
+    expect(text).toContain('anyone other than the recipients named in this section');
+  });
+  it('claims no contract, standard or requirement it cannot cite', () => {
+    expect(text).not.toContain('agree to protect it');
+    expect(text).not.toContain('at least the standard');
+    expect(text).not.toMatch(/We require/);
+    expect(text).toContain('with zero data retention requested');
+  });
+  it('leads with the person’s own account and keeps the starter model in one short block', () => {
+    expect(text.indexOf('<strong>Your own account.</strong>')).toBeLessThan(text.indexOf('<strong>Until you connect an account,</strong>'));
+    expect(text).toContain('under your or your organisation’s own agreement with it');
+    expect(text).toContain('that provider’s terms and privacy policy apply to it');
+    expect(text).toContain('Sutur makes no promise about how that provider handles it.');
+    expect(text).not.toMatch(/no responsibility/i);
+    expect(text).toContain('your messages go to an AI provider that Sutur uses, reached through OpenRouter');
+    expect(text).toContain('that host can be DeepSeek or another company');
+    expect(text).toContain('Pictures and documents the agent reads go to Google');
+  });
+  it('names no model or version and never says content goes only to the person’s own account', () => {
+    expect(text).not.toMatch(/V4\.1|Flash|Gemini 3|Sutur supplies/);
+    expect(text).not.toMatch(/only to your own/i);
+    expect(text).not.toMatch(/Sutur (supplies|provides) no AI/i);
+  });
+  it('limits encryption claims to what the code shows', () => {
+    expect(text).not.toContain('Data travels encrypted');
+    expect(text).toContain('Our databases on Amazon Web Services are encrypted at rest.');
+  });
+  it('names the Android, Mac and Windows apps and says which statements cover which', () => {
+    for (const name of ['the Android app', 'the Mac app', 'the Windows app', 'Keystore', '(iPhone and Android apps)', '(Mac and Windows apps)']) expect(text).toContain(name);
+  });
+  it('states Rooms voice-note retention from the organisation limits', () => {
+    expect(text).toContain('The audio expires when it passes your organisation’s limit for files');
+    expect(text).toContain('the transcript goes with its message when it passes the limit for messages');
+  });
+  it('sends only three kinds of recording to hosted transcription, whichever AI account is used', () => {
+    expect(text).toContain('Only three kinds of recording go through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek');
+    for (const kind of ['a voice note on a server with hosted transcription', 'dictation by a person who speaks Lebanese Arabic on such a server', 'a Rooms voice note from a person with no server of their own', 'This holds whichever AI account you use.']) expect(text).toContain(kind);
+    expect(text).not.toContain('If your organisation turns on hosted transcription, or you speak');
+  });
+  it('says when a left-behind dictation clip is deleted', () => {
+    expect(text).toContain('Deleted when the transcription finishes, whatever the outcome.');
+    expect(text).toContain('deleted at the next dictation on that server, if it is more than 10 minutes old');
+    expect(text).not.toContain('within minutes');
+  });
+  it('names the providers /moa reaches in Discord and WhatsApp chats', () => {
+    expect(text).toContain('In those chats the command /moa sends one message to several AI providers at once. The standard setting names OpenAI, and DeepSeek and Anthropic through OpenRouter. Which of them receive the message depends on the AI account in use.');
+  });
+  it('says how to withdraw consent to AI providers', () => {
+    expect(text).toContain('<strong>Settings › Account</strong>');
+    expect(text).toContain('turn off permission to send your content to AI providers');
+  });
+  it('gives the retention periods the code sets', () => {
+    for (const period of ['30 days without use, and after 90 days in any case', '400 days', '7 days', 'By default, 30 days off-site, plus the last 3 on the server', 'Cleared within 25 hours', 'then erased']) expect(text).toContain(period);
+  });
+});
+
+it('tells a person on the support page how to stop sending data to AI providers', () => {
+  expect(renderToStaticMarkup(<Support />)).toContain('turn off the permission to send your content to AI providers');
+});
+
+it('tells a person on the deletion page they can withdraw without deleting', () => {
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('without deleting your account');
+});

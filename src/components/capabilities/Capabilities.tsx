@@ -8,16 +8,16 @@ import styles from './Capabilities.module.css';
 const features = [
   {
     "title": "Works in your apps",
-    "copy": "Email, calendar, CRM, ERP, documents and project tools. Rafic reads, updates and creates across all of them in one go.",
+    "copy": "Email, calendar, CRM, ERP, documents and project tools. Sutur reads, updates and creates across all of them in one go.",
     "ticks": [
       "One request can touch multiple apps",
-      "New app? Rafic sets it up, you approve",
+      "New app? Sutur sets it up, you approve",
       "Every change shows in the chat"
     ]
   },
   {
     "title": "Works on your computer",
-    "copy": "Files, folders and the desktop programs your team lives in, from Photoshop to Excel. Rafic uses them the way you would.",
+    "copy": "Files, folders and the desktop programs your team lives in, from Photoshop to Excel. Sutur uses them the way you would.",
     "ticks": [
       "Opens, edits and exports in your own programs",
       "Keeps a copy of every file it changes",
@@ -26,7 +26,7 @@ const features = [
   },
   {
     "title": "Works while you're away",
-    "copy": "Log off at six. Rafic takes the night shift: orders, payments, supplier replies, follow-ups. By morning there's a brief waiting for you.",
+    "copy": "Log off at six. Sutur takes the night shift: orders, payments, supplier replies, follow-ups. By morning there's a brief waiting for you.",
     "ticks": [
       "Runs on the schedule you give it",
       "Prepares, never sends, while you're away",
@@ -35,7 +35,7 @@ const features = [
   },
   {
     "title": "Learns how you work",
-    "copy": "Every decision Rafic makes teaches it something. It files what it learns as skills, habits and reminders, so next time it already knows.",
+    "copy": "Every decision Sutur makes teaches it something. It files what it learns as skills, habits and reminders, so next time it already knows.",
     "ticks": [
       "Learns from every decision it makes",
       "Saves skills, habits and reminders",
@@ -51,9 +51,9 @@ export function Capabilities() {
   return <SectionShell id="what" style={{ paddingTop: 'clamp(48px,5cqi,88px)' }}>
     <div className="wrap">
       <div className="sec-head rv">
-        <div className="label"><b>01</b> What Rafic does</div>
+        <div className="label"><b>01</b> What Sutur does</div>
         <h2 className="h-section">A colleague that gets it <span className="nowrap">done<span className="dot">.</span></span></h2>
-        <p className="lead">Rafic opens the apps, does the steps and reports back. Four things make that possible.</p>
+        <p className="lead">Sutur opens the apps, does the steps and reports back. Four things make that possible.</p>
       </div>
       <div className={styles.feats}>{features.map((feature, index) => {
         const Visual = visuals[index];

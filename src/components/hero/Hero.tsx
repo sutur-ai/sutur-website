@@ -23,21 +23,21 @@ export function Hero() {
   return <SectionShell id="top" className={styles.hero}>
     <div className={`wrap ${styles['hero-grid']}`}>
       <div>
-        <span className={styles.eyebrow}><Mark soft />Meet Rafic, the AI assistant by Sutur</span>
-        <h1 className="disp">Rafic does the <span className="nowrap">work<span className="dot">.</span></span><br /><em>You approve what <span className="nowrap">matters<span className="dot">.</span></span></em></h1>
+        <span className={styles.eyebrow}><Mark soft />Meet Sutur, the AI assistant</span>
+        <h1 className="disp">Sutur does the <span className="nowrap">work<span className="dot">.</span></span><br /><em>You approve what <span className="nowrap">matters<span className="dot">.</span></span></em></h1>
         <p className="lead">One assistant for your whole team. It works in your email, your business apps and on your computer, keeps going while you&apos;re away, and asks before anything is sent or deleted.</p>
         <div className={styles['hero-actions']}><a className="btn" href="#book">Book a demo <Icon kind="arrow" /></a><a className="btn-ghost" href="#what">See what it does</a></div>
         <div className={styles.trust}>{['Asks before it sends', 'Private to each person', 'Works in the tools you have'].map(text => <span key={text} className={styles['trust-i']}><Icon />{text}</span>)}</div>
       </div>
       <div>
-        <div className={styles.try} role="group" aria-label="Watch Rafic do a task">Watch it:
+        <div className={styles.try} role="group" aria-label="Watch Sutur do a task">Watch it:
           {(Object.keys(SX_SCEN) as HeroScenarioId[]).map(id => <button type="button" key={id} className={cx('chip', ...(id === state.scenario ? ['on'] : []))} aria-pressed={id === state.scenario} onClick={() => play(id)}>{SX_SCEN[id].chip}</button>)}
         </div>
-        <div ref={ref} className={`${styles.rf}${!inView || reduced ? ' idle' : ''}`} data-anim data-step={v.step} role="region" aria-label="The Rafic app at work">
+        <div ref={ref} className={`${styles.rf}${!inView || reduced ? ' idle' : ''}`} data-anim data-step={v.step} role="region" aria-label="The Sutur app at work">
           <div className={styles['rf-win']} aria-hidden="true"><i /><i /><i /></div>
           <div className={styles['rf-body']}>
             <aside className={styles['rf-side']}>
-              <div className={styles['rf-brand']}><Mark />Rafic</div>
+              <div className={styles['rf-brand']}><Mark />Sutur</div>
               <div className={styles['rf-nav']}><Icon kind="edit" />New chat</div>
               <div className={styles['rf-nav']}><Icon kind="search" />Search</div>
               <div className={styles['rf-nav']}><Icon kind="bell" />Needs you{v.showApproval && <span className={styles['rf-badge']}>1</span>}</div>
@@ -64,7 +64,7 @@ export function Hero() {
                 </div>
               </div>
               <div className={cx('rf-comp', ...(v.busy ? ['busy'] : []))}><span className={styles['rf-comp-t']}>{v.compText}</span><span className={styles['rf-send']} aria-hidden="true">{v.busy ? <svg width="10" height="10" viewBox="0 0 10 10"><rect width="10" height="10" rx="2" fill="#fff" /></svg> : <Icon kind="up" size={14} />}</span></div>
-              <div className={styles['rf-foot']}>Rafic can make mistakes. Check anything important.</div>
+              <div className={styles['rf-foot']}>Sutur can make mistakes. Check anything important.</div>
             </div>
           </div>
         </div>

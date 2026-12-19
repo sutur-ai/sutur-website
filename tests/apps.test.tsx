@@ -27,7 +27,7 @@ describe('rolling apps strip', () => {
 
   it('renders two equal copies per row and hides only the duplicates from assistive technology', () => {
     const html = markup();
-    expect(html).toContain('aria-label="Apps Rafic works with"');
+    expect(html).toContain('aria-label="Apps Sutur works with"');
     const copies = [...html.matchAll(/<div class="[^"]*copy[^"]*"( aria-hidden="true")?>(.*?)<\/div>(?=<\/div>|<div class="[^"]*copy)/g)];
     expect(copies).toHaveLength(4);
     for (const [index, row] of [APP_ROW_1, APP_ROW_2].entries()) {
@@ -54,8 +54,8 @@ describe('rolling apps strip', () => {
       expect(image).toContain('width="23" height="23" alt=""');
       expect(image).toMatch(/src="\/brand\/apps\/[a-z-]+\.svg"/);
     }
-    expect(html).toContain('Office, finance, sales, design, video, 3D. If your team works in it, Rafic can too.');
-    expect(html).toContain('Any app with an API. Rafic proposes the connection, you approve it.');
+    expect(html).toContain('Office, finance, sales, design, video, 3D. If your team works in it, Sutur can too.');
+    expect(html).toContain('Any app with an API. Sutur proposes the connection, you approve it.');
   });
 
   it('starts paused and follows the foundation visibility state', () => {

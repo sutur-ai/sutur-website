@@ -16,7 +16,7 @@ describe('Photoshop visual', () => {
   it('keeps the replica accessible as one image, without decorative focus targets', () => {
     const markup = render();
     expect(markup).toContain('role="img"');
-    expect(markup).toContain('aria-label="Rafic in Photoshop: it types a new headline, then changes the sun shape from orange to violet"');
+    expect(markup).toContain('aria-label="Sutur in Photoshop: it types a new headline, then changes the sun shape from orange to violet"');
     expect(markup).not.toMatch(/<(button|input|select)|tabindex=/);
     expect(markup).not.toMatch(/undefined|early.access|Mac/i);
     for (const copy of ['File', 'Type', 'Shape', 'Layers', 'Channels', 'Paths', 'Properties', 'spring-campaign.psd @ 50% (RGB/8)', '1600 px × 2000 px (72 ppi)', 'SALE −20%', '906FB1', 'Original kept', 'Stop']) {
