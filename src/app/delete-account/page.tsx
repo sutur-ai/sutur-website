@@ -23,7 +23,7 @@ export default function DeleteAccount() {
     <p><strong>Only want to stop something?</strong> You can withdraw your permission for AI providers in <strong>Settings › Account</strong>, turn off Phone files, or disconnect an app, without deleting your account. See <Link href="/privacy">https://sutur.ai/privacy</Link>.</p>
 
     <h2>What happens next</h2>
-    <p>Sutur staff delete your account by hand <strong>within 30 days</strong> of your request. When they finish, they email you. To cancel before then, reply to the confirmation email.</p>
+    <p>Sutur staff delete your account by hand <strong>within 30 days</strong> of your request. When they finish, they email you. To cancel before then, write to <Mail /> from the email address on your account.</p>
     <p>Nothing is deleted the moment you ask; the request starts the staff process below.</p>
 
     <h2>What Sutur staff delete</h2>
@@ -45,18 +45,15 @@ export default function DeleteAccount() {
     </ul>
     <p><strong>On your organisation&rsquo;s agent.</strong></p>
     <ul>
-      <li>Your chat history, the pages the agent made for you and the agent&rsquo;s notes about you.</li>
-      <li>Files you uploaded, file versions and exports.</li>
-      <li>Connected-app credentials and the agent&rsquo;s records of actions it took for you.</li>
-      <li>The model-provider keys you added.</li>
-      <li>If the agent serves only you, staff delete the whole server. If your organisation enabled backups, staff delete the copies on the server and the off-site ones.</li>
+      <li>Your chats, your files and the agent&rsquo;s memory of you.</li>
+      <li>The credentials and keys Sutur holds for you in its secrets store, and your push registrations.</li>
     </ul>
     <p><strong>Elsewhere.</strong> Disconnecting removes the credentials Sutur holds. It does not cancel access you granted at another service, for example Google or Microsoft. You can revoke that in the service&rsquo;s own security settings.</p>
 
     <h2>What is not removed, or not at once</h2>
     <Table head={['What', 'How long']} rows={[
       ['Database backups', <>Up to <strong>7 days</strong>, until they rotate out</>],
-      ['Off-site backups of your organisation’s agent, if enabled', 'Up to 30 days, unless staff delete them earlier as above'],
+      ['Backups of your organisation’s agent, if your organisation enabled them', 'Our staff do not delete these when they delete your account. They expire on their own under your organisation’s backup setting (by default 30 days off-site, plus the last 3 on the server).'],
       ['Sign-in security logs (the event, your IP address, a hash of your email, never the address itself)', <><strong>400 days</strong>, to protect the service against abuse</>],
       ['Sign-in throttle counters keyed by a hash of your email or username, and sign-out markers', 'They expire on their own'],
       ['The record that a phone was paired to lend files: its name (for example “Sam’s iPhone”) and public keys', 'Kept, marked as unpaired'],

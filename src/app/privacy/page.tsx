@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return <LegalPage title="Sutur Privacy Policy">
     <p>Effective <time dateTime="2026-12-19">19 December 2026</time></p>
-    <p>This policy explains what Sutur Inc. (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;) collects when you use <strong>Sutur</strong>: the iPhone app, the web app at app.sutur.ai, and the AI agent that works for your organisation. It explains what we collect, how we collect it, every way we use it, who receives it, how long we keep it, how to withdraw your consent and how to have your data deleted.</p>
+    <p>This policy explains what Sutur Inc. (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;) collects when you use <strong>Sutur</strong>: the iPhone app, the Android app, the Mac app, the Windows app, the web app at app.sutur.ai, and the AI agent that works for your organisation. The Android, Mac and Windows apps show the same web app. Where a statement below covers only some of these, it says which. It explains what we collect, how we collect it, every way we use it, who receives it, how long we keep it, how to withdraw your consent and how to have your data deleted.</p>
     <p>Sutur is a business product. Your organisation gives you your account, and your organisation&rsquo;s workspace (its &ldquo;seat&rdquo;) holds the agent&rsquo;s work. Where your organisation has its own agreement with Sutur, that agreement also governs how we handle its data.</p>
 
     <h2>What we collect and why</h2>
@@ -19,15 +19,16 @@ export default function Privacy() {
     <Table head={['What', 'Why']} rows={[
       [<><strong>Your email address and password.</strong> Your organisation&rsquo;s administrator sets the email when inviting you. We store the password only as an Argon2id hash. If you turn on two-step sign-in, we store its secret encrypted.</>, 'To sign you in, and to send invitations and password-reset emails'],
       [<><strong>Your name</strong> as your organisation&rsquo;s workspace records it</>, <>To show who you are in Sutur and to name your phone (for example &ldquo;Sam&rsquo;s iPhone&rdquo;) when you lend it files</>],
-      [<><strong>Account and device identifiers</strong>: your account id, your session and device ids, and the public keys your iPhone creates in its Secure Enclave</>, <>To keep you signed in, and to make sure a session can&rsquo;t be copied to another device. The private keys never leave your phone.</>],
-      [<><strong>Notification details</strong>: Apple&rsquo;s push token for your iPhone, and the public key your phone uses to decrypt notifications</>, 'To deliver notifications'],
+      [<><strong>Account and device identifiers</strong>: your account id, your session and device ids, and the public key your phone creates for its device session (in the Secure Enclave on an iPhone, in the Keystore on an Android phone)</>, <>To keep you signed in, and to make sure a session can&rsquo;t be copied to another device. The private keys never leave your phone.</>],
+      [<><strong>Notification details</strong>: the push token Apple (iPhone) or Google (Android) gives your phone, or your browser&rsquo;s push address, and the public key your phone or browser uses to decrypt notifications</>, 'To deliver notifications'],
       [<><strong>What you write and share with Sutur</strong>: chat messages, instructions, feedback on answers, and files you attach (documents, photos, videos)</>, 'To do the work you ask the agent to do'],
       [<><strong>Pages</strong> the agent makes for you, with their version history</>, 'To show them in your Pages grid and let you go back to an earlier version'],
       [<><strong>The agent&rsquo;s notes</strong>: a wiki the agent keeps about the people, projects and files it works on, including facts it learns about you in your chats. It does not store passwords or keys in it.</>, 'So the agent remembers what you told it and does not ask twice'],
       [<><strong>Rooms</strong>: where your organisation uses them, the names of rooms, the messages people post, their edits and reactions, and the files and voice notes they share</>, 'To let people in your organisation message each other and their agents'],
       [<><strong>Dictation and voice notes</strong>: audio, recorded only while you dictate or record</>, 'To turn your speech into text. A dictation clip is deleted after transcription; the text joins your chat. See Voice below.'],
       [<><strong>Calendar</strong>: if you connect a Google or Microsoft calendar, the meetings the agent reads, and any event it creates or changes on your instruction</>, 'To show your day and to schedule for you'],
-      [<><strong>Phone files</strong>: the names and contents of files inside folders you choose to lend from your iPhone, and only those folders</>, 'So the agent can read and change those files for you. You can turn this off at any time.'],
+      [<><strong>Phone files</strong> (iPhone and Android apps): the names and contents of files inside folders you choose to lend from your phone, and only those folders</>, 'So the agent can read and change those files for you. You can turn this off at any time.'],
+      [<><strong>Your computer</strong> (Mac and Windows apps): if you pair your computer, the files and other content the agent reads or changes there on your instruction</>, 'So the agent can work on your computer for you. You can unpair it at any time.'],
       [<><strong>Connected apps</strong>: if you connect accounts such as email, calendar, an ERP or code hosting, their credentials, and whatever the agent reads there for your tasks</>, 'To let the agent act in those apps on your instructions'],
       [<><strong>Your ChatGPT or Claude plan sign-in</strong>, if you choose to use your own plan</>, 'So the agent can use that plan for your chats'],
       [<><strong>IP address and sign-in events</strong>: the time, the outcome, your IP address and a hash of your email</>, 'To protect accounts against abuse and to investigate security incidents'],
@@ -38,7 +39,7 @@ export default function Privacy() {
     <ul>
       <li><strong>From you.</strong> You type, dictate, attach, lend or connect it in Sutur.</li>
       <li><strong>From your organisation.</strong> Its administrator gives us your email and name when inviting you.</li>
-      <li><strong>From your phone and browser.</strong> Sutur reads device identifiers and push tokens, and your IP address when you sign in.</li>
+      <li><strong>From your phone, computer and browser.</strong> Sutur reads device identifiers and push tokens, and your IP address when you sign in.</li>
       <li><strong>From apps you connect,</strong> and from the agent&rsquo;s own work, such as the pages and notes it writes.</li>
     </ul>
 
@@ -66,23 +67,25 @@ export default function Privacy() {
       <li><strong>Default:</strong> Sutur uses the <strong>DeepSeek V4.1 Flash</strong> model, reached through <strong>OpenRouter</strong>, to understand and write text. OpenRouter runs it on DeepSeek&rsquo;s own service or on another host it picks. Sutur also uses <strong>Google Gemini</strong>, through OpenRouter, to read images and documents.</li>
       <li><strong>Your own ChatGPT or Claude plan:</strong> if you sign in with your own plan, your chats go to OpenAI or Anthropic under that plan and their terms, not to OpenRouter. The sign-in is stored on your organisation&rsquo;s server. The code you paste to sign in to Claude is sealed in transit and used only to complete that sign-in.</li>
       <li><strong>Other providers:</strong> your organisation may choose a different provider instead. The available choices are OpenAI (including ChatGPT), Anthropic, Google, xAI, DeepSeek, Z.ai, Moonshot AI (Kimi), MiniMax and Alibaba Cloud (Qwen).</li>
-      <li><strong>Voice:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server, and the audio does not leave it. If your organisation turns on hosted transcription, or you speak Lebanese Arabic, or you post a Rooms voice note and have no server of your own, the recording goes through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek. We require these requests to run with zero data retention.</li>
+      <li><strong>Voice:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server, and the audio does not leave it. If your organisation turns on hosted transcription, or you speak Lebanese Arabic, or you post a Rooms voice note and have no server of your own, the recording goes through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek. We request zero data retention on these requests.</li>
       <li><strong>Web search:</strong> when the agent searches the web for you, the search terms and the pages it opens go to a search provider. That is OpenAI if your organisation uses a ChatGPT account; otherwise Exa, Parallel, Firecrawl and Keenable, without your identity.</li>
       <li><strong>Consent:</strong> the Sutur iPhone app asks for your permission before your content is first sent to an AI provider, and names the providers. You can withdraw it at any time (see below).</li>
     </ul>
     <p><strong>Apple.</strong> Apple&rsquo;s push service delivers notifications to your iPhone. It receives your phone&rsquo;s push token and a notification that says only &ldquo;Sutur &ndash; New activity&rdquo;. The actual text is encrypted to a key that exists only on your phone, so neither Apple nor the push servers can read it. Apple holds a notification for up to 12 hours if your phone is off.</p>
+    <p><strong>Google.</strong> Google&rsquo;s Firebase Cloud Messaging delivers notifications to the Android app. It receives your phone&rsquo;s push token and an encrypted message that only your phone can read. Google holds it for up to 12 hours if your phone is off.</p>
+    <p><strong>Browser push services.</strong> If you turn on notifications in a browser, the push service of that browser (Google, Mozilla, Apple or Microsoft) receives your browser&rsquo;s push address and an encrypted message that only your browser can read.</p>
+    <p><strong>Discord and WhatsApp.</strong> If your organisation connects its agent to Discord or WhatsApp, what you and the agent write in that chat passes through that service, under its own terms.</p>
     <p><strong>Apps you connect.</strong> If you connect another service, including a Google or Microsoft calendar, the agent sends it what your tasks need, on your instructions.</p>
     <p><strong>People in your organisation.</strong> In a room, every member can read what is posted there. An organisation administrator can remove any message. Your agent sees only what is addressed to it.</p>
     <p><strong>Required by law.</strong> We disclose data when the law requires it.</p>
-    <p>We don&rsquo;t share your data with anyone else.</p>
-    <p><strong>How these providers protect it.</strong> We share your data only with providers who agree to protect it to at least the standard this policy sets, and only for the purpose of running Sutur for you. Where you choose to use your own ChatGPT or Claude plan, that provider&rsquo;s terms with you apply.</p>
+    <p>We don&rsquo;t share your data with anyone other than the recipients named in this section.</p>
 
     <h2>How long we keep it</h2>
     <Table head={['Data', 'Retention']} rows={[
       ['Account (email, password hash, two-step data)', 'Until your account is deleted'],
       ['Web sign-in sessions', 'End after 30 days without use, and after 90 days in any case'],
-      ['iPhone device sessions', 'End after 30 days without use, or when you sign out or remove the device'],
-      ['Push registrations', 'Removed with the device, or when Apple reports the token is no longer valid'],
+      ['iPhone and Android device sessions', 'End after 30 days without use, or when you sign out or remove the device'],
+      ['Push registrations', 'Removed with the device, or when Apple or Google reports the token is no longer valid'],
       ['Conversations on your organisation’s agent', 'Kept until you or your organisation deletes them. You can delete a conversation at any time.'],
       ['Files you upload, files the agent saves for you, pages and the agent’s notes', 'Kept on your organisation’s agent until deleted. If you unsave a page, its version history stays on the server until it is deleted.'],
       ['Earlier versions of files the agent changes there', '7 days'],
@@ -90,23 +93,23 @@ export default function Privacy() {
       ['Rooms messages and files', 'Kept until your organisation’s administrator sets a limit in days; after that they are deleted when they pass it. A deleted message leaves only a note that it was removed.'],
       ['Rooms you delete', '30 days, so they can be restored, then erased'],
       ['Rooms uploads you did not send', 'Cleared within 25 hours'],
-      ['Rooms voice notes', 'The audio is kept like a Rooms file and the transcript like a message'],
+      ['Rooms voice notes', 'The audio expires when it passes your organisation’s limit for files, and the transcript goes with its message when it passes the limit for messages. Your organisation’s administrator sets both limits.'],
       ['A Rooms administrator’s removal of a message', 'A record that it happened, with ids only and no text, is kept longer than the message'],
       ['Sign-in security logs', '400 days'],
       ['Database backups', '7 days'],
-      ['Optional backups of your organisation’s agent, if your organisation enables them', '30 days off-site, plus the last 3 on the server'],
+      ['Optional backups of your organisation’s agent, if your organisation enables them', 'By default, 30 days off-site, plus the last 3 on the server. Your organisation’s setup may differ.'],
       ['Files of yours that the agent changed or deleted on your iPhone', 'Kept as copies on your phone only, so you can restore them, until you sign out or delete the app'],
     ]} />
-    <p>Content that AI and search providers received is kept under their own retention policies, except where we say above that zero retention is required.</p>
+    <p>Content that AI and search providers received is kept under their own retention policies, except where we say above that we request zero retention.</p>
 
     <h2>Withdrawing consent and controlling your data</h2>
     <ul>
       <li><strong>AI providers:</strong> in the iPhone app, go to <strong>Settings › Account</strong> and turn off permission to send your content to AI providers. Sutur then sends nothing until you agree again.</li>
-      <li><strong>Phone files:</strong> turn the switch off in Phone files. The agent loses access to the folders at once.</li>
+      <li><strong>Phone files:</strong> turn the switch off in Phone files (iPhone and Android apps). The agent loses access to the folders at once.</li>
       <li><strong>Connected apps and calendars:</strong> disconnect them in Sutur. This deletes the connection and the credentials Sutur holds. It does not cancel access you granted at the other service; revoke that there. It does not delete earlier chats.</li>
       <li><strong>ChatGPT or Claude plan:</strong> remove the account in Settings to sign out of it.</li>
-      <li><strong>Notifications:</strong> turn them off in iOS <strong>Settings › Notifications › Sutur</strong>.</li>
-      <li><strong>Microphone:</strong> turn it off in iOS <strong>Settings › Sutur</strong>.</li>
+      <li><strong>Notifications:</strong> turn them off in your phone&rsquo;s system settings for Sutur, or in your browser&rsquo;s site settings.</li>
+      <li><strong>Microphone:</strong> turn it off in your phone&rsquo;s or browser&rsquo;s settings for Sutur.</li>
       <li><strong>Delete your account</strong> to end all of it (below).</li>
     </ul>
 
@@ -119,12 +122,11 @@ export default function Privacy() {
 
     <h2>Security</h2>
     <ul>
-      <li>Data travels encrypted.</li>
-      <li>Your iPhone&rsquo;s sign-in is bound to a key in its Secure Enclave.</li>
-      <li>Notifications are end-to-end encrypted to your phone.</li>
+      <li>Your phone&rsquo;s sign-in is bound to a key in its Secure Enclave (iPhone) or Keystore (Android).</li>
+      <li>Notifications are encrypted to a key that only your phone or browser holds.</li>
       <li>Files you lend from your phone travel end-to-end encrypted to your organisation&rsquo;s agent.</li>
       <li>Rooms names, messages and files are sealed with a key held for your organisation.</li>
-      <li>Our databases are encrypted at rest.</li>
+      <li>Our databases on Amazon Web Services are encrypted at rest.</li>
     </ul>
 
     <h2>Children</h2>

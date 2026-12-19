@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Support() {
   return <LegalPage title="Sutur support">
     <p><strong>Email:</strong> <Mail /><br /><strong>Phone:</strong> <Phone /></p>
-    <p>We answer within 2 business days.</p>
+    <p>This page describes the iPhone app. The Android, Mac and Windows apps show the same web app.</p>
 
     <h2>Getting started</h2>
     <ul>
@@ -20,7 +20,7 @@ export default function Support() {
     </ul>
 
     <h2>Common questions</h2>
-    <h3>I don&rsquo;t get notifications.</h3>
+    <h3>I don&rsquo;t get notifications on my iPhone.</h3>
     <p>Open iOS <strong>Settings → Notifications → Sutur</strong> and allow notifications. Then open Sutur once so it can register.</p>
     <p>A notification that says only &ldquo;New activity&rdquo; means your phone couldn&rsquo;t decrypt the message. Sign out and sign in again to make new keys.</p>
     <h3>What is &ldquo;Phone files&rdquo;?</h3>
@@ -33,7 +33,7 @@ export default function Support() {
     <p>Use the connections in Settings. Disconnecting removes what Sutur holds for that connection. To cancel the access fully, also revoke it in that service&rsquo;s own security settings.</p>
     <h3>Stop sending my data to AI providers.</h3>
     <p>In the iPhone app, go to <strong>Settings › Account</strong> and turn off the permission to send your content to AI providers. Sutur then stops sending, dictation and file upload until you agree again.</p>
-    <h3>Dictation doesn&rsquo;t start.</h3>
+    <h3>Dictation doesn&rsquo;t start on my iPhone.</h3>
     <p>Allow the microphone in <strong>Settings → Sutur</strong>. Sutur uses the microphone only while you dictate.</p>
     <h3>Sign out, or remove a lost phone.</h3>
     <ul>

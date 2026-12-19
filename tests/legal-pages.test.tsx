@@ -39,10 +39,36 @@ it('dates the privacy policy', () => {
   expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-19">');
 });
 
-it('lists the support phone as a dialable link and the response time', () => {
+it('lists the support phone as a dialable link and promises no response time', () => {
   const markup = renderToStaticMarkup(<Support />);
   expect(markup).toContain('href="tel:+15194100617">+1 519 410 0617</a>');
-  expect(markup).toContain('We answer within 2 business days.');
+  expect(markup).not.toMatch(/business days?/i);
+  expect(markup).not.toMatch(/we answer within/i);
+});
+
+it('tells a person to cancel a deletion by writing to support, not by replying to the confirmation email', () => {
+  const markup = renderToStaticMarkup(<DeleteAccount />);
+  expect(markup).not.toMatch(/reply to the confirmation/i);
+  expect(markup).toContain(`To cancel before then, write to <a href="mailto:${EMAIL}">${EMAIL}</a> from the email address on your account.`);
+});
+
+it('lists on the deletion page only the steps the staff runbook performs', () => {
+  const markup = renderToStaticMarkup(<DeleteAccount />);
+  expect(markup).toContain('Your chats, your files and the agent’s memory of you');
+  expect(markup).toContain('secrets store');
+  expect(markup).not.toMatch(/staff delete the copies/i);
+  expect(markup).not.toMatch(/delete the whole server/i);
+  expect(markup).toContain('Our staff do not delete these when they delete your account');
+});
+
+it('says the optional backup figures are defaults, on the privacy and deletion pages', () => {
+  for (const Page of [Privacy, DeleteAccount]) expect(renderToStaticMarkup(<Page />)).toMatch(/[Bb]y default,? 30 days off-site, plus the last 3 on the server/);
+});
+
+it('scopes the support page to the iPhone app', () => {
+  const markup = renderToStaticMarkup(<Support />);
+  expect(markup).toContain('This page describes the iPhone app.');
+  expect(markup).toContain('I don’t get notifications on my iPhone.');
 });
 
 it('explains both the in-app path and the email path to deletion', () => {
@@ -76,16 +102,37 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   it.each(['Rooms', 'Calendar', 'Pages', 'The agent’s notes', 'Dictation and voice notes', 'Phone files', 'Connected apps', 'ChatGPT or Claude plan', 'Notification details'])('covers %s in what we collect', (feature) => {
     expect(text).toContain(feature);
   });
-  it('names the third parties and says they must protect the data', () => {
+  it('names the third parties', () => {
     for (const name of ['OpenRouter', 'DeepSeek', 'Google Gemini', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
-    expect(text).toContain('only with providers who agree to protect it to at least the standard this policy sets');
+  });
+  it('names every push, chat and connected-app recipient', () => {
+    for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
+    expect(text).not.toContain('with anyone else');
+    expect(text).toContain('anyone other than the recipients named in this section');
+  });
+  it('claims no contract, standard or requirement it cannot cite', () => {
+    expect(text).not.toContain('agree to protect it');
+    expect(text).not.toContain('at least the standard');
+    expect(text).not.toMatch(/We require/);
+    expect(text).toContain('We request zero data retention on these requests.');
+  });
+  it('limits encryption claims to what the code shows', () => {
+    expect(text).not.toContain('Data travels encrypted');
+    expect(text).toContain('Our databases on Amazon Web Services are encrypted at rest.');
+  });
+  it('names the Android, Mac and Windows apps and says which statements cover which', () => {
+    for (const name of ['the Android app', 'the Mac app', 'the Windows app', 'Keystore', '(iPhone and Android apps)', '(Mac and Windows apps)']) expect(text).toContain(name);
+  });
+  it('states Rooms voice-note retention from the organisation limits', () => {
+    expect(text).toContain('The audio expires when it passes your organisation’s limit for files');
+    expect(text).toContain('the transcript goes with its message when it passes the limit for messages');
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
     expect(text).toContain('turn off permission to send your content to AI providers');
   });
   it('gives the retention periods the code sets', () => {
-    for (const period of ['30 days without use, and after 90 days in any case', '400 days', '7 days', '30 days off-site, plus the last 3 on the server', 'Cleared within 25 hours', 'then erased']) expect(text).toContain(period);
+    for (const period of ['30 days without use, and after 90 days in any case', '400 days', '7 days', 'By default, 30 days off-site, plus the last 3 on the server', 'Cleared within 25 hours', 'then erased']) expect(text).toContain(period);
   });
 });
 
