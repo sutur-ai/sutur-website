@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { ADDRESS, COMPANY, LegalPage, Mail, Table } from '../../components/legal/LegalPage';
+import { pageMetadata } from '../../lib/preview';
 
-export const metadata: Metadata = {
-  title: 'Delete your account',
-  description: 'How to ask Sutur to delete your account, what is deleted, and what remains for a time.',
-  alternates: { canonical: '/delete-account' },
-};
+export const metadata = pageMetadata({ path: '/delete-account', title: 'Delete your account', description: 'How to ask Sutur to delete your account, what is deleted, and what remains for a time.' });
 
 export default function DeleteAccount() {
   return <LegalPage title="Delete your Sutur account">

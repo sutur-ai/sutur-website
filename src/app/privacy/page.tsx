@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { ADDRESS, COMPANY, LegalPage, Mail, Table } from '../../components/legal/LegalPage';
+import { pageMetadata } from '../../lib/preview';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'What Sutur collects when you use it, how, why, who receives it, how long we keep it, how to withdraw consent and how to have your data deleted.',
-  alternates: { canonical: '/privacy' },
-};
+export const metadata = pageMetadata({ path: '/privacy', title: 'Privacy Policy', description: 'What Sutur collects when you use it, how, why, who receives it, how long we keep it, how to withdraw consent and how to have your data deleted.' });
 
 export default function Privacy() {
   return <LegalPage title="Sutur Privacy Policy">

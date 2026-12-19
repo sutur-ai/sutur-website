@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { ADDRESS, LegalPage, Mail, Phone } from '../../components/legal/LegalPage';
+import { pageMetadata } from '../../lib/preview';
 
-export const metadata: Metadata = {
-  title: 'Support',
-  description: 'How to reach Sutur support, get started, and fix common problems.',
-  alternates: { canonical: '/support' },
-};
+export const metadata = pageMetadata({ path: '/support', title: 'Support', description: 'How to reach Sutur support, get started, and fix common problems.' });
 
 export default function Support() {
   return <LegalPage title="Sutur support">

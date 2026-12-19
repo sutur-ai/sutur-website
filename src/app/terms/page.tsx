@@ -1,12 +1,8 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { ADDRESS, COMPANY, LegalPage, Mail } from '../../components/legal/LegalPage';
+import { pageMetadata } from '../../lib/preview';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'The terms that govern your use of Sutur and the sutur.ai website.',
-  alternates: { canonical: '/terms' },
-};
+export const metadata = pageMetadata({ path: '/terms', title: 'Terms of Service', description: 'The terms that govern your use of Sutur and the sutur.ai website.' });
 
 export default function Terms() {
   return <LegalPage title="Sutur Terms of Service">
