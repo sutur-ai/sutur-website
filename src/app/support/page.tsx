@@ -28,7 +28,7 @@ export default function Support() {
     <h3>How do I connect or disconnect an app or calendar?</h3>
     <p>Use the connections in Settings. Disconnecting removes what Sutur holds for that connection. To cancel the access fully, also revoke it in that service&rsquo;s own security settings.</p>
     <h3>Stop sending my data to AI providers.</h3>
-    <p>In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone. Sutur then stops sending new messages to AI providers from that phone. An answer that already started, messages already waiting in a chat&rsquo;s queue, your scheduled jobs and your other devices are not affected. Your chats stay, but you can&rsquo;t send from that phone until you agree again.</p>
+    <p>In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone. Sutur then stops sending new messages to AI providers from that phone, and Phone files stops lending that phone&rsquo;s folders. An answer that already started, messages already waiting in a chat&rsquo;s queue and your other devices are not affected. Your scheduled jobs still run, but they can&rsquo;t read that phone&rsquo;s folders. Your chats stay, but you can&rsquo;t send from that phone until you agree again.</p>
     <h3>Dictation doesn&rsquo;t start on my iPhone.</h3>
     <p>Allow the microphone in <strong>Settings → Sutur</strong>. Sutur uses the microphone only while you dictate.</p>
     <h3>Sign out, or remove a lost phone.</h3>
