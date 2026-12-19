@@ -7,7 +7,7 @@ import styles from './Photoshop.module.css';
 export function PhotoshopVisual() {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className={`vis rv${inView ? '' : ' idle'}`} role="img" aria-label="Rafic in Photoshop: it types a new headline, then changes the sun shape from orange to violet">
+    <div ref={ref} className={`vis rv${inView ? '' : ' idle'}`} role="img" aria-label="Sutur in Photoshop: it types a new headline, then changes the sun shape from orange to violet">
       <div className={styles['ps']}>
         <div className={styles['ps-menu']}><PhotoshopLogo /><span>File</span><span>Edit</span><span>Image</span><span>Layer</span><span>Type</span><span>Select</span><span>Filter</span><span>3D</span><span>View</span><span>Window</span><span>Help</span></div>
         <div className={styles['ps-opt']}>

@@ -10,7 +10,7 @@ test('first keyboard target pauses CSS loops and remembers the choice', async ({
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
-  const visual = page.getByRole('img', { name: 'Rafic in Photoshop: it types a new headline, then changes the sun shape from orange to violet', exact: true });
+  const visual = page.getByRole('img', { name: 'Sutur in Photoshop: it types a new headline, then changes the sun shape from orange to violet', exact: true });
   await visual.scrollIntoViewIfNeeded();
   await expect.poll(() => visual.evaluate(element => {
     const loop = [...element.querySelectorAll<HTMLElement>('*')].find(child => {

@@ -7,7 +7,7 @@ test('mobile memory loop keeps the next section at a constant document position'
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 
-  const memory = page.getByRole('img', { name: /^A tree: Rafic at the top/ });
+  const memory = page.getByRole('img', { name: /^A tree: Sutur at the top/ });
   await memory.scrollIntoViewIfNeeded();
   await expect(memory).not.toHaveClass(/\bidle\b/);
   await expect(memory.locator('em')).toHaveCount(3);

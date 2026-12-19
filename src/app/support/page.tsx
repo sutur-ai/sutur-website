@@ -4,29 +4,37 @@ import { ADDRESS, LegalPage, Mail, Phone } from '../../components/legal/LegalPag
 
 export const metadata: Metadata = {
   title: 'Support',
-  description: 'How to reach Rafic support, get started, and fix common problems.',
+  description: 'How to reach Sutur support, get started, and fix common problems.',
   alternates: { canonical: '/support' },
 };
 
 export default function Support() {
-  return <LegalPage title="Rafic support">
+  return <LegalPage title="Sutur support">
     <p><strong>Email:</strong> <Mail /><br /><strong>Phone:</strong> <Phone /></p>
     <p>We answer within 2 business days.</p>
 
     <h2>Getting started</h2>
     <ul>
-      <li><strong>Rafic needs a Sutur workspace account.</strong> Your organisation&rsquo;s administrator invites you by email. Open the invitation and set a password, then sign in on the app&rsquo;s first screen with that email and password.</li>
+      <li><strong>Sutur needs a workspace account.</strong> Your organisation&rsquo;s administrator invites you by email. Open the invitation and set a password, then sign in on the app&rsquo;s first screen with that email and password.</li>
       <li><strong>No invitation?</strong> Ask your organisation&rsquo;s Sutur administrator, or write to us.</li>
     </ul>
 
     <h2>Common questions</h2>
     <h3>I don&rsquo;t get notifications.</h3>
-    <p>Open iOS <strong>Settings → Notifications → Rafic</strong> and allow notifications. Then open Rafic once so it can register.</p>
+    <p>Open iOS <strong>Settings → Notifications → Sutur</strong> and allow notifications. Then open Sutur once so it can register.</p>
     <p>A notification that says only &ldquo;New activity&rdquo; means your phone couldn&rsquo;t decrypt the message. Sign out and sign in again to make new keys.</p>
     <h3>What is &ldquo;Phone files&rdquo;?</h3>
-    <p>Long-press the Rafic icon and choose <strong>Phone files</strong>. There you can lend Rafic one or more folders from the Files app. The agent can work only inside those folders. If it changes or deletes a file, Rafic keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
+    <p>Long-press the Sutur icon and choose <strong>Phone files</strong>. There you can lend Sutur one or more folders from the Files app. The agent can work only inside those folders. If it changes or deletes a file, Sutur keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
+    <h3>What can the agent do for me?</h3>
+    <p>It works for you in chat. It can make pages, keep notes in its wiki, read and schedule your calendar, work in apps you connect, and take dictation and voice notes. It asks you before it does anything that matters.</p>
+    <h3>I want to sign in with my own ChatGPT or Claude plan.</h3>
+    <p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. To stop using it, remove the account in the same place.</p>
+    <h3>How do I connect or disconnect an app or calendar?</h3>
+    <p>Use the connections in Settings. Disconnecting removes what Sutur holds for that connection. To cancel the access fully, also revoke it in that service&rsquo;s own security settings.</p>
+    <h3>Stop sending my data to AI providers.</h3>
+    <p>In the iPhone app, go to <strong>Settings › Account</strong> and turn off the permission to send your content to AI providers. Sutur then stops sending, dictation and file upload until you agree again.</p>
     <h3>Dictation doesn&rsquo;t start.</h3>
-    <p>Allow the microphone in <strong>Settings → Rafic</strong>. Rafic uses the microphone only while you dictate.</p>
+    <p>Allow the microphone in <strong>Settings → Sutur</strong>. Sutur uses the microphone only while you dictate.</p>
     <h3>Sign out, or remove a lost phone.</h3>
     <ul>
       <li>To sign out, use Sign out in the app&rsquo;s account menu.</li>
@@ -40,7 +48,7 @@ export default function Support() {
     <h2>Report a problem or abuse</h2>
     <p>Write to <Mail />. Tell us:</p>
     <ul>
-      <li>your Rafic version (iOS <strong>Settings → General → iPhone Storage → Rafic</strong>)</li>
+      <li>your Sutur version (iOS <strong>Settings → General → iPhone Storage → Sutur</strong>)</li>
       <li>your iPhone model and iOS version</li>
       <li>what happened</li>
     </ul>

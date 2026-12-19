@@ -24,8 +24,8 @@ for (const width of [390, 1280, 1440, 1920, 2560]) {
   test(`foundation fits and navigates at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page).toHaveTitle('Rafic by Sutur');
-    await expect(page.locator('h1')).toContainText('Rafic does the work');
+    await expect(page).toHaveTitle('Sutur');
+    await expect(page.locator('h1')).toContainText('Sutur does the work');
     for (const id of ['top', 'what', 'teams', 'control', 'start', 'faq', 'book']) {
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }

@@ -8,9 +8,9 @@ import DeleteAccount, { metadata as deleteMeta } from '../src/app/delete-account
 vi.stubGlobal('React', React);
 const EMAIL = 'g.cronkwright@sutur.ai';
 const pages = [
-  ['/privacy', Privacy, privacyMeta, 'Rafic Privacy Policy'],
-  ['/support', Support, supportMeta, 'Rafic support'],
-  ['/delete-account', DeleteAccount, deleteMeta, 'Delete your Rafic account'],
+  ['/privacy', Privacy, privacyMeta, 'Sutur Privacy Policy'],
+  ['/support', Support, supportMeta, 'Sutur support'],
+  ['/delete-account', DeleteAccount, deleteMeta, 'Delete your Sutur account'],
 ] as const;
 
 describe.each(pages)('%s', (path, Page, metadata, heading) => {
@@ -36,7 +36,7 @@ it('gives the business address on every page', () => {
 });
 
 it('dates the privacy policy', () => {
-  expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-11-04">');
+  expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-19">');
 });
 
 it('lists the support phone as a dialable link and the response time', () => {
@@ -54,4 +54,45 @@ it('explains both the in-app path and the email path to deletion', () => {
 
 it('names the same in-app deletion path on the privacy and support pages', () => {
   for (const Page of [Privacy, Support]) expect(renderToStaticMarkup(<Page />)).toContain('<strong>Settings › Account › Delete account</strong>');
+});
+
+it('uses the name Sutur and never the old product name on any page', () => {
+  for (const [, Page] of pages) expect(renderToStaticMarkup(<Page />)).not.toMatch(/rafic/i);
+});
+
+describe('privacy policy (App Store guideline 5.1.1(i))', () => {
+  const text = renderToStaticMarkup(<Privacy />);
+  it.each([
+    'What we collect and why',
+    'How we collect it',
+    'How we use it',
+    'Who receives your data',
+    'How long we keep it',
+    'Withdrawing consent and controlling your data',
+    'Deleting your account',
+  ])('has the section %s', (heading) => {
+    expect(text).toContain(`<h2>${heading}</h2>`);
+  });
+  it.each(['Rooms', 'Calendar', 'Pages', 'The agent’s notes', 'Dictation and voice notes', 'Phone files', 'Connected apps', 'ChatGPT or Claude plan', 'Notification details'])('covers %s in what we collect', (feature) => {
+    expect(text).toContain(feature);
+  });
+  it('names the third parties and says they must protect the data', () => {
+    for (const name of ['OpenRouter', 'DeepSeek', 'Google Gemini', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
+    expect(text).toContain('only with providers who agree to protect it to at least the standard this policy sets');
+  });
+  it('says how to withdraw consent to AI providers', () => {
+    expect(text).toContain('<strong>Settings › Account</strong>');
+    expect(text).toContain('turn off permission to send your content to AI providers');
+  });
+  it('gives the retention periods the code sets', () => {
+    for (const period of ['30 days without use, and after 90 days in any case', '400 days', '7 days', '30 days off-site, plus the last 3 on the server', 'Cleared within 25 hours', 'then erased']) expect(text).toContain(period);
+  });
+});
+
+it('tells a person on the support page how to stop sending data to AI providers', () => {
+  expect(renderToStaticMarkup(<Support />)).toContain('turn off the permission to send your content to AI providers');
+});
+
+it('tells a person on the deletion page they can withdraw without deleting', () => {
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('without deleting your account');
 });

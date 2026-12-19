@@ -54,7 +54,7 @@ it('sizes every rendered image, defers below-fold images, and preserves WebP int
 
 it('renders the hero headline in SSR without an entrance or reveal animation', () => {
   const markup = renderToStaticMarkup(<Hero />);
-  expect(markup).toContain('<h1 class="disp">Rafic does the');
+  expect(markup).toContain('<h1 class="disp">Sutur does the');
   const ancestors = markup.slice(0, markup.indexOf('<h1'));
   expect(ancestors).not.toMatch(/class="[^"]*\brv\b|opacity:0|visibility:hidden/);
   const css = readFileSync(new URL('../src/components/hero/Hero.module.css', import.meta.url), 'utf8');

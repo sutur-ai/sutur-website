@@ -4,51 +4,78 @@ import { ADDRESS, COMPANY, LegalPage, Mail, Table } from '../../components/legal
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'What Sutur collects when you use Rafic, why, who receives it, how long we keep it, and how to have it deleted.',
+  description: 'What Sutur collects when you use it, how, why, who receives it, how long we keep it, how to withdraw consent and how to have your data deleted.',
   alternates: { canonical: '/privacy' },
 };
 
 export default function Privacy() {
-  return <LegalPage title="Rafic Privacy Policy">
-    <p>Effective <time dateTime="2026-11-04">4 November 2026</time></p>
-    <p>This policy explains what Sutur Inc. (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;) collects when you use <strong>Rafic</strong>: the iPhone app, the web app at app.sutur.ai, and the AI agent that works for your organisation. It also explains why we collect it, who receives it, how long we keep it, and how to have it deleted.</p>
-    <p>Rafic is a business product. Your organisation gives you your account, and your organisation&rsquo;s workspace (its &ldquo;seat&rdquo;) holds the agent&rsquo;s work. Where your organisation has its own agreement with Sutur, that agreement also governs how we handle its data.</p>
+  return <LegalPage title="Sutur Privacy Policy">
+    <p>Effective <time dateTime="2026-12-19">19 December 2026</time></p>
+    <p>This policy explains what Sutur Inc. (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;) collects when you use <strong>Sutur</strong>: the iPhone app, the web app at app.sutur.ai, and the AI agent that works for your organisation. It explains what we collect, how we collect it, every way we use it, who receives it, how long we keep it, how to withdraw your consent and how to have your data deleted.</p>
+    <p>Sutur is a business product. Your organisation gives you your account, and your organisation&rsquo;s workspace (its &ldquo;seat&rdquo;) holds the agent&rsquo;s work. Where your organisation has its own agreement with Sutur, that agreement also governs how we handle its data.</p>
 
     <h2>What we collect and why</h2>
-    <p>We collect only what Rafic needs to work. We do not sell your data. We do not use it for advertising. We do not track you across other companies&rsquo; apps or websites. Rafic contains no advertising, analytics or crash-reporting software.</p>
+    <p>We collect only what Sutur needs to work. We do not sell your data. We do not use it for advertising. We do not track you across other companies&rsquo; apps or websites. Sutur contains no advertising, analytics or crash-reporting software.</p>
     <Table head={['What', 'Why']} rows={[
       [<><strong>Your email address and password.</strong> Your organisation&rsquo;s administrator sets the email when inviting you. We store the password only as an Argon2id hash. If you turn on two-step sign-in, we store its secret encrypted.</>, 'To sign you in, and to send invitations and password-reset emails'],
-      [<><strong>Your name</strong> as your organisation&rsquo;s workspace records it</>, <>To show who you are in Rafic and to name your phone (for example &ldquo;Sam&rsquo;s iPhone&rdquo;) when you lend it files</>],
+      [<><strong>Your name</strong> as your organisation&rsquo;s workspace records it</>, <>To show who you are in Sutur and to name your phone (for example &ldquo;Sam&rsquo;s iPhone&rdquo;) when you lend it files</>],
       [<><strong>Account and device identifiers</strong>: your account id, your session and device ids, and the public keys your iPhone creates in its Secure Enclave</>, <>To keep you signed in, and to make sure a session can&rsquo;t be copied to another device. The private keys never leave your phone.</>],
       [<><strong>Notification details</strong>: Apple&rsquo;s push token for your iPhone, and the public key your phone uses to decrypt notifications</>, 'To deliver notifications'],
-      [<><strong>What you write and share with Rafic</strong>: chat messages, instructions, pages, feedback on answers, and files you attach (documents, photos, videos)</>, 'To do the work you ask the agent to do'],
-      [<><strong>Dictation audio</strong>, recorded only while you dictate</>, 'To turn your speech into text. The recording is deleted after transcription; the text joins your chat.'],
+      [<><strong>What you write and share with Sutur</strong>: chat messages, instructions, feedback on answers, and files you attach (documents, photos, videos)</>, 'To do the work you ask the agent to do'],
+      [<><strong>Pages</strong> the agent makes for you, with their version history</>, 'To show them in your Pages grid and let you go back to an earlier version'],
+      [<><strong>The agent&rsquo;s notes</strong>: a wiki the agent keeps about the people, projects and files it works on, including facts it learns about you in your chats. It does not store passwords or keys in it.</>, 'So the agent remembers what you told it and does not ask twice'],
+      [<><strong>Rooms</strong>: where your organisation uses them, the names of rooms, the messages people post, their edits and reactions, and the files and voice notes they share</>, 'To let people in your organisation message each other and their agents'],
+      [<><strong>Dictation and voice notes</strong>: audio, recorded only while you dictate or record</>, 'To turn your speech into text. A dictation clip is deleted after transcription; the text joins your chat. See Voice below.'],
+      [<><strong>Calendar</strong>: if you connect a Google or Microsoft calendar, the meetings the agent reads, and any event it creates or changes on your instruction</>, 'To show your day and to schedule for you'],
       [<><strong>Phone files</strong>: the names and contents of files inside folders you choose to lend from your iPhone, and only those folders</>, 'So the agent can read and change those files for you. You can turn this off at any time.'],
-      [<><strong>Connected apps</strong>: if you connect accounts such as email, calendar or code hosting, their credentials (encrypted before upload) and whatever the agent reads there for your tasks</>, 'To let the agent act in those apps on your instructions'],
+      [<><strong>Connected apps</strong>: if you connect accounts such as email, calendar, an ERP or code hosting, their credentials, and whatever the agent reads there for your tasks</>, 'To let the agent act in those apps on your instructions'],
+      [<><strong>Your ChatGPT or Claude plan sign-in</strong>, if you choose to use your own plan</>, 'So the agent can use that plan for your chats'],
       [<><strong>IP address and sign-in events</strong>: the time, the outcome, your IP address and a hash of your email</>, 'To protect accounts against abuse and to investigate security incidents'],
     ]} />
     <p>We don&rsquo;t collect your location, contacts, health or financial information, or your browsing history.</p>
 
+    <h2>How we collect it</h2>
+    <ul>
+      <li><strong>From you.</strong> You type, dictate, attach, lend or connect it in Sutur.</li>
+      <li><strong>From your organisation.</strong> Its administrator gives us your email and name when inviting you.</li>
+      <li><strong>From your phone and browser.</strong> Sutur reads device identifiers and push tokens, and your IP address when you sign in.</li>
+      <li><strong>From apps you connect,</strong> and from the agent&rsquo;s own work, such as the pages and notes it writes.</li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <p>We use your data only to:</p>
+    <ul>
+      <li>sign you in and keep your account and devices secure;</li>
+      <li>run the agent and do the work you ask for, including sending your content to the AI providers below;</li>
+      <li>deliver notifications and send invitation and password-reset emails;</li>
+      <li>protect the service against abuse and investigate security incidents;</li>
+      <li>answer your support requests, and your requests to access, correct or delete data;</li>
+      <li>meet legal duties.</li>
+    </ul>
+
     <h2>Who receives your data</h2>
     <h3>Sutur&rsquo;s own services</h3>
     <ul>
-      <li>Sign-in and the Rafic service run on Amazon Web Services in Frankfurt, Germany (eu-central-1).</li>
-      <li>Your organisation&rsquo;s agent runs on a dedicated server, normally hosted by Hetzner Online in Falkenstein, Germany. An organisation&rsquo;s server may be placed elsewhere, or the organisation may provide its own.</li>
+      <li>Sign-in and the Sutur service run on Amazon Web Services in Frankfurt, Germany (eu-central-1). Rooms and their files are stored there too.</li>
+      <li>Your organisation&rsquo;s agent runs on a dedicated server, normally hosted by Hetzner Online in Falkenstein, Germany. An organisation&rsquo;s server may be placed elsewhere, or the organisation may provide its own. Your chats, files, pages and the agent&rsquo;s notes are kept on it.</li>
       <li>Cloudflare carries all web traffic to app.sutur.ai.</li>
       <li>Amazon Simple Email Service sends invitation and password-reset emails.</li>
     </ul>
     <p><strong>AI model providers.</strong> To answer you, your organisation&rsquo;s agent sends the content of your conversations to an AI model provider. That includes the messages, the files and folder contents it reads, and its instructions and memory.</p>
     <ul>
       <li><strong>Default:</strong> Sutur uses the <strong>DeepSeek V4.1 Flash</strong> model, reached through <strong>OpenRouter</strong>, to understand and write text. OpenRouter runs it on DeepSeek&rsquo;s own service or on another host it picks. Sutur also uses <strong>Google Gemini</strong>, through OpenRouter, to read images and documents.</li>
+      <li><strong>Your own ChatGPT or Claude plan:</strong> if you sign in with your own plan, your chats go to OpenAI or Anthropic under that plan and their terms, not to OpenRouter. The sign-in is stored on your organisation&rsquo;s server. The code you paste to sign in to Claude is sealed in transit and used only to complete that sign-in.</li>
       <li><strong>Other providers:</strong> your organisation may choose a different provider instead. The available choices are OpenAI (including ChatGPT), Anthropic, Google, xAI, DeepSeek, Z.ai, Moonshot AI (Kimi), MiniMax and Alibaba Cloud (Qwen).</li>
-      <li><strong>Dictation:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server. If your organisation turns on hosted transcription, recordings go through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek. We ask these providers not to retain the audio.</li>
+      <li><strong>Voice:</strong> dictation is normally transcribed on your organisation&rsquo;s own Sutur server, and the audio does not leave it. If your organisation turns on hosted transcription, or you speak Lebanese Arabic, or you post a Rooms voice note and have no server of your own, the recording goes through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek. We require these requests to run with zero data retention.</li>
       <li><strong>Web search:</strong> when the agent searches the web for you, the search terms and the pages it opens go to a search provider. That is OpenAI if your organisation uses a ChatGPT account; otherwise Exa, Parallel, Firecrawl and Keenable, without your identity.</li>
-      <li><strong>Consent:</strong> the Rafic iPhone app asks for your permission before your content is first sent to an AI provider, and names the providers.</li>
+      <li><strong>Consent:</strong> the Sutur iPhone app asks for your permission before your content is first sent to an AI provider, and names the providers. You can withdraw it at any time (see below).</li>
     </ul>
-    <p><strong>Apple.</strong> Apple&rsquo;s push service delivers notifications to your iPhone. It receives your phone&rsquo;s push token and a notification that says only &ldquo;Rafic – New activity&rdquo;. The actual text is encrypted to a key that exists only on your phone, so neither Apple nor the push servers can read it.</p>
-    <p><strong>Apps you connect.</strong> If you connect another service, the agent sends it what your tasks need, on your instructions.</p>
+    <p><strong>Apple.</strong> Apple&rsquo;s push service delivers notifications to your iPhone. It receives your phone&rsquo;s push token and a notification that says only &ldquo;Sutur &ndash; New activity&rdquo;. The actual text is encrypted to a key that exists only on your phone, so neither Apple nor the push servers can read it. Apple holds a notification for up to 12 hours if your phone is off.</p>
+    <p><strong>Apps you connect.</strong> If you connect another service, including a Google or Microsoft calendar, the agent sends it what your tasks need, on your instructions.</p>
+    <p><strong>People in your organisation.</strong> In a room, every member can read what is posted there. An organisation administrator can remove any message. Your agent sees only what is addressed to it.</p>
     <p><strong>Required by law.</strong> We disclose data when the law requires it.</p>
     <p>We don&rsquo;t share your data with anyone else.</p>
+    <p><strong>How these providers protect it.</strong> We share your data only with providers who agree to protect it to at least the standard this policy sets, and only for the purpose of running Sutur for you. Where you choose to use your own ChatGPT or Claude plan, that provider&rsquo;s terms with you apply.</p>
 
     <h2>How long we keep it</h2>
     <Table head={['Data', 'Retention']} rows={[
@@ -57,16 +84,34 @@ export default function Privacy() {
       ['iPhone device sessions', 'End after 30 days without use, or when you sign out or remove the device'],
       ['Push registrations', 'Removed with the device, or when Apple reports the token is no longer valid'],
       ['Conversations on your organisation’s agent', 'Kept until you or your organisation deletes them. You can delete a conversation at any time.'],
-      ['Files you upload, and files the agent saves for you', 'Kept on your organisation’s agent until deleted'],
+      ['Files you upload, files the agent saves for you, pages and the agent’s notes', 'Kept on your organisation’s agent until deleted. If you unsave a page, its version history stays on the server until it is deleted.'],
       ['Earlier versions of files the agent changes there', '7 days'],
+      ['Dictation clips', 'Deleted when the transcription finishes, whatever the outcome. Clips that are left behind are deleted within minutes.'],
+      ['Rooms messages and files', 'Kept until your organisation’s administrator sets a limit in days; after that they are deleted when they pass it. A deleted message leaves only a note that it was removed.'],
+      ['Rooms you delete', '30 days, so they can be restored, then erased'],
+      ['Rooms uploads you did not send', 'Cleared within 25 hours'],
+      ['Rooms voice notes', 'The audio is kept like a Rooms file and the transcript like a message'],
+      ['A Rooms administrator’s removal of a message', 'A record that it happened, with ids only and no text, is kept longer than the message'],
       ['Sign-in security logs', '400 days'],
       ['Database backups', '7 days'],
       ['Optional backups of your organisation’s agent, if your organisation enables them', '30 days off-site, plus the last 3 on the server'],
       ['Files of yours that the agent changed or deleted on your iPhone', 'Kept as copies on your phone only, so you can restore them, until you sign out or delete the app'],
     ]} />
+    <p>Content that AI and search providers received is kept under their own retention policies, except where we say above that zero retention is required.</p>
+
+    <h2>Withdrawing consent and controlling your data</h2>
+    <ul>
+      <li><strong>AI providers:</strong> in the iPhone app, go to <strong>Settings › Account</strong> and turn off permission to send your content to AI providers. Sutur then sends nothing until you agree again.</li>
+      <li><strong>Phone files:</strong> turn the switch off in Phone files. The agent loses access to the folders at once.</li>
+      <li><strong>Connected apps and calendars:</strong> disconnect them in Sutur. This deletes the connection and the credentials Sutur holds. It does not cancel access you granted at the other service; revoke that there. It does not delete earlier chats.</li>
+      <li><strong>ChatGPT or Claude plan:</strong> remove the account in Settings to sign out of it.</li>
+      <li><strong>Notifications:</strong> turn them off in iOS <strong>Settings › Notifications › Sutur</strong>.</li>
+      <li><strong>Microphone:</strong> turn it off in iOS <strong>Settings › Sutur</strong>.</li>
+      <li><strong>Delete your account</strong> to end all of it (below).</li>
+    </ul>
 
     <h2>Deleting your account</h2>
-    <p>In the Rafic app, go to <strong>Settings › Account › Delete account</strong> and confirm with your email and current password (and your two-step code if you use one). Sutur staff complete the deletion <strong>within 30 days</strong> and email you when it is done. If you can&rsquo;t use the app, write to <Mail />. What is deleted, and what remains for a time, is set out at <Link href="/delete-account">https://sutur.ai/delete-account</Link>.</p>
+    <p>In the Sutur app, go to <strong>Settings › Account › Delete account</strong> and confirm with your email and current password (and your two-step code if you use one). Sutur staff complete the deletion <strong>within 30 days</strong> and email you when it is done. If you can&rsquo;t use the app, write to <Mail />. What is deleted, and what remains for a time, is set out at <Link href="/delete-account">https://sutur.ai/delete-account</Link>.</p>
 
     <h2>Your rights</h2>
     <p>You can ask us for a copy of your data, to correct it, or to delete it. Where the law gives you more rights, for example in the European Union, the United Kingdom or California, you can also object to or restrict processing. Write to <Mail />.</p>
@@ -78,11 +123,12 @@ export default function Privacy() {
       <li>Your iPhone&rsquo;s sign-in is bound to a key in its Secure Enclave.</li>
       <li>Notifications are end-to-end encrypted to your phone.</li>
       <li>Files you lend from your phone travel end-to-end encrypted to your organisation&rsquo;s agent.</li>
+      <li>Rooms names, messages and files are sealed with a key held for your organisation.</li>
       <li>Our databases are encrypted at rest.</li>
     </ul>
 
     <h2>Children</h2>
-    <p>Rafic is for work. It is not directed at children, and accounts are issued only by organisations.</p>
+    <p>Sutur is for work. It is not directed at children, and accounts are issued only by organisations.</p>
 
     <h2>International transfers</h2>
     <p>Sutur Inc. is a US company. Our main services run in Germany. AI providers and other recipients listed above may process data in the United States and other countries.</p>

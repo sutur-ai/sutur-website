@@ -32,7 +32,7 @@ describe('booking form', () => {
   });
 
   it('places the delegated heading before the form inside the CTA', () => {
-    const markup = renderToStaticMarkup(<Booking><h2>See Rafic do your work</h2></Booking>);
+    const markup = renderToStaticMarkup(<Booking><h2>See Sutur do your work</h2></Booking>);
     expect(markup.indexOf('<h2>')).toBeLessThan(markup.indexOf('<form'));
     expect(markup.match(/<h2>/g)).toHaveLength(1);
   });

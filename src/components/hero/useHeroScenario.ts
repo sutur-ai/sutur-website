@@ -27,7 +27,7 @@ export function heroView(state: HeroState, reduced: boolean) {
     tools: scenario.tools.slice(0, Math.min(step + 1, count)).map((label, i) => ({ label, run: step < count && i === step })),
     doneLine: state.outcome === 'deny' ? 'Denied · nothing was sent' : scenario.doneLine,
     doneText: state.outcome === 'deny' ? 'Understood. The drafts stay in your mailbox if you change your mind.' : scenario.done,
-    compText: busy ? 'Add something to the current answer' : 'Message Rafic',
+    compText: busy ? 'Add something to the current answer' : 'Message Sutur',
   };
 }
 

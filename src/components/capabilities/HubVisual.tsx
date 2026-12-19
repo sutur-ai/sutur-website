@@ -22,7 +22,7 @@ const notes = [
 export function HubVisual() {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className={`vis rv${inView ? '' : ' idle'}`} role="img" aria-label="Rafic at the centre, connected to Outlook, Teams, HubSpot, Odoo, Drive, Slack, Jira and Gmail">
+    <div ref={ref} className={`vis rv${inView ? '' : ' idle'}`} role="img" aria-label="Sutur at the centre, connected to Outlook, Teams, HubSpot, Odoo, Drive, Slack, Jira and Gmail">
       <div className={styles.hub}>
         <svg className={styles['hub-lines']} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {apps.map((app, index) => <line key={app.slug} className={index % 2 ? styles.in : undefined} x1="50" y1="50" x2={app.x} y2={app.y} />)}
