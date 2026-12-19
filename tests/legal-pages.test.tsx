@@ -2,6 +2,7 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import Privacy, { metadata as privacyMeta } from '../src/app/privacy/page';
+import Terms, { metadata as termsMeta } from '../src/app/terms/page';
 import Support, { metadata as supportMeta } from '../src/app/support/page';
 import DeleteAccount, { metadata as deleteMeta } from '../src/app/delete-account/page';
 
@@ -9,6 +10,7 @@ vi.stubGlobal('React', React);
 const EMAIL = 'g.cronkwright@sutur.ai';
 const pages = [
   ['/privacy', Privacy, privacyMeta, 'Sutur Privacy Policy'],
+  ['/terms', Terms, termsMeta, 'Sutur Terms of Service'],
   ['/support', Support, supportMeta, 'Sutur support'],
   ['/delete-account', DeleteAccount, deleteMeta, 'Delete your Sutur account'],
 ] as const;
@@ -136,14 +138,16 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain('Our databases on Amazon Web Services are encrypted at rest.');
   });
   it('names the Android, Mac and Windows apps and says which statements cover which', () => {
-    for (const name of ['the Android app', 'the Mac app', 'the Windows app', 'Keystore', '(iPhone and Android apps)', '(Mac and Windows apps)']) expect(text).toContain(name);
+    for (const name of ['the Android app', 'the Mac app', 'the Windows app', 'Keystore', '(iPhone and Android apps, for organisations that have this feature)', '(Mac and Windows apps)']) expect(text).toContain(name);
   });
   it('states Rooms voice-note retention from the organisation limits', () => {
     expect(text).toContain('The audio expires when it passes your organisation’s limit for files');
     expect(text).toContain('the transcript goes with its message when it passes the limit for messages');
   });
   it('sends only three kinds of recording to hosted transcription, whichever AI account is used', () => {
-    expect(text).toContain('Only three kinds of recording go through OpenRouter to Microsoft, ElevenLabs, Google and DeepSeek');
+    expect(text).toContain('Only three kinds of recording go through OpenRouter, with zero data retention requested. OpenRouter passes the audio to Microsoft, ElevenLabs and Google:');
+    expect(text).toContain('DeepSeek then receives the transcript text, not the recording.');
+    expect(text).not.toMatch(/Microsoft, ElevenLabs, Google and DeepSeek/);
     for (const kind of ['a voice note on a server with hosted transcription', 'dictation by a person who speaks Lebanese Arabic on such a server', 'a Rooms voice note from a person with no server of their own', 'This holds whichever AI account you use.']) expect(text).toContain(kind);
     expect(text).not.toContain('If your organisation turns on hosted transcription, or you speak');
   });
@@ -157,7 +161,16 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
-    expect(text).toContain('turn off permission to send your content to AI providers');
+    expect(text).toContain('in the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone');
+    expect(text).toContain('Sutur then stops sending new messages to AI providers from that phone. An answer that already started, your scheduled jobs and your other devices are not affected.');
+    expect(text).not.toContain('Sutur then sends nothing');
+  });
+  it('names both phone apps that ask for consent', () => {
+    expect(text).toContain('the Sutur iPhone app and the Sutur Android app ask for your permission before');
+  });
+  it('describes Phone files as a feature an organisation may have', () => {
+    expect(text).toContain('for organisations that have this feature');
+    expect(text).toContain('a feature your organisation may have');
   });
   it('gives the retention periods the code sets', () => {
     for (const period of ['30 days without use, and after 90 days in any case', '400 days', '7 days', 'By default, 30 days off-site, plus the last 3 on the server', 'Cleared within 25 hours', 'then erased']) expect(text).toContain(period);
@@ -165,9 +178,82 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
 });
 
 it('tells a person on the support page how to stop sending data to AI providers', () => {
-  expect(renderToStaticMarkup(<Support />)).toContain('turn off the permission to send your content to AI providers');
+  expect(renderToStaticMarkup(<Support />)).toContain('withdraw your permission for that phone');
 });
 
 it('tells a person on the deletion page they can withdraw without deleting', () => {
   expect(renderToStaticMarkup(<DeleteAccount />)).toContain('without deleting your account');
+});
+
+describe('terms of service', () => {
+  const text = renderToStaticMarkup(<Terms />);
+  it('is dated like the privacy policy and names the entity', () => {
+    expect(text).toContain('Effective <time dateTime="2026-12-19">19 December 2026</time>');
+    expect(text).toContain('<strong>Sutur Inc.</strong>');
+  });
+  it('is governed by Delaware law, with the mandatory-law exception kept', () => {
+    expect(text).toContain('governed by the laws of the State of Delaware, USA');
+    expect(text).toContain('the courts located in the State of Delaware will have jurisdiction');
+    expect(text).toContain('unless a different mandatory law applies to you');
+    expect(text).not.toMatch(/Ontario|Canada\W+without/);
+  });
+  it('does not promise approval before every action', () => {
+    expect(text).not.toContain('before anything is sent, changed or deleted');
+    expect(text).not.toContain('asks you to approve important actions');
+    expect(text).not.toContain('acts only on the connections');
+    expect(text).toContain('It does not ask before every action.');
+    expect(text).toContain('your own rules decide which actions it may take without asking');
+  });
+  it('leaves a person’s own AI account to that provider’s terms and makes no promise for it', () => {
+    expect(text).toContain('If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, that provider&rsquo;s terms'.replace('&rsquo;', '’'));
+    expect(text).toContain('Sutur makes no promise about how that provider handles it.');
+    expect(text).not.toMatch(/no responsibility|not responsible/i);
+    expect(text).not.toMatch(/starter|OpenRouter|DeepSeek/);
+  });
+  it('links to the privacy policy and the deletion page, and uses the effective date', () => {
+    expect(text).toContain('href="/privacy"');
+    expect(text).toContain('href="/delete-account"');
+    expect(text).toContain('update the effective date at the top');
+    expect(text).not.toContain('Last updated');
+  });
+  it('uses the privacy page contact address', () => {
+    expect(text).toContain(`<a href="mailto:${EMAIL}">${EMAIL}</a>`);
+    expect(text).not.toContain('hello@sutur.ai');
+  });
+});
+
+describe('privacy policy: the website itself', () => {
+  const text = renderToStaticMarkup(<Privacy />);
+  it('has its own section and names it in the scope', () => {
+    expect(text).toContain('<h2>This website (sutur.ai)</h2>');
+    expect(text).toContain('A separate section covers the website at sutur.ai.');
+  });
+  it('says the website has no analytics, cookies or outside fonts, and keeps the pause choice on the device', () => {
+    for (const claim of ['no advertising, no analytics software and no tracking software', 'Our code sets no cookies.', 'loads its fonts and images from itself', 'your browser remembers that choice on your device. That choice is not sent anywhere.']) expect(text).toContain(claim);
+  });
+  it('describes the booking form as passing its details to Calendly, not to a server of ours', () => {
+    expect(text).toContain('does not send these details to a server of ours');
+    expect(text).toContain('passes those details to Calendly');
+    expect(text).toContain('first and last name, country, city, phone number and work email, and, if you choose, your company and a note');
+    expect(text).toContain('own terms and privacy policy, which also cover any cookies it sets');
+    expect(text).toContain('To have your booking details corrected or deleted, write to');
+  });
+  it('names the host and runs no server code', () => {
+    expect(text).toContain('GitHub Pages serves the website.');
+    expect(text).toContain('We run no server code on the website.');
+  });
+  it('says Google and Microsoft accounts connect through the person’s own client, and makes no Limited Use claim', () => {
+    expect(text).toContain('through a Google Cloud client or a Microsoft app registration that you create yourself');
+    expect(text).not.toMatch(/Limited Use|API Services User Data Policy/);
+  });
+});
+
+it('says on the support and deletion pages that withdrawal is per phone and Phone files depends on the organisation', () => {
+  const support = renderToStaticMarkup(<Support />);
+  expect(support).toContain('In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone.');
+  expect(support).toContain('your scheduled jobs and your other devices are not affected');
+  expect(support).not.toContain('until you agree again.</p>\n');
+  expect(support).toContain('Some organisations have this feature; yours may not.');
+  expect(support).not.toContain('It asks you before it does anything that matters');
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('turn off Phone files (if your organisation has it)');
 });

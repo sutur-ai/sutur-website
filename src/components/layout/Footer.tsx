@@ -24,7 +24,7 @@ export function Footer() { return (
 <a href="tel:+9613230063">+961 3 230 063</a>
 </nav>
 </div>
-<div className="foot-base"><span>© 2026 Sutur. All rights reserved.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/support">Support</Link> · <Link href="/delete-account">Delete account</Link></span><span>Made by Sutur Inc.</span></div>
+<div className="foot-base"><span>© 2026 Sutur. All rights reserved.</span><span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/support">Support</Link> · <Link href="/delete-account">Delete account</Link></span><span>Made by Sutur Inc.</span></div>
 </div>
 </footer>
 ); }

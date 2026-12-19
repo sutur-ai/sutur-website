@@ -24,15 +24,15 @@ export default function Support() {
     <p>Open iOS <strong>Settings → Notifications → Sutur</strong> and allow notifications. Then open Sutur once so it can register.</p>
     <p>A notification that says only &ldquo;New activity&rdquo; means your phone couldn&rsquo;t decrypt the message. Sign out and sign in again to make new keys.</p>
     <h3>What is &ldquo;Phone files&rdquo;?</h3>
-    <p>Long-press the Sutur icon and choose <strong>Phone files</strong>. There you can lend Sutur one or more folders from the Files app. The agent can work only inside those folders. If it changes or deletes a file, Sutur keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
+    <p>Some organisations have this feature; yours may not. If yours does, long-press the Sutur icon and choose <strong>Phone files</strong>. There you can lend Sutur one or more folders from the Files app. The agent can work only inside those folders. If it changes or deletes a file, Sutur keeps a copy on your phone that you can restore. Turn the switch off to stop.</p>
     <h3>What can the agent do for me?</h3>
-    <p>It works for you in chat. It can make pages, keep notes in its wiki, read and schedule your calendar, work in apps you connect, and take dictation and voice notes. It asks you before it does anything that matters.</p>
+    <p>It works for you in chat. It can make pages, keep notes in its wiki, read and schedule your calendar, work in apps you connect, and take dictation and voice notes. For many actions it asks you first, and your own rules decide which ones it may take without asking.</p>
     <h3>Connect my own ChatGPT or Claude account.</h3>
     <p>Connect your own ChatGPT or Claude account first. Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. To stop using it, remove the account in the same place.</p>
     <h3>How do I connect or disconnect an app or calendar?</h3>
     <p>Use the connections in Settings. Disconnecting removes what Sutur holds for that connection. To cancel the access fully, also revoke it in that service&rsquo;s own security settings.</p>
     <h3>Stop sending my data to AI providers.</h3>
-    <p>In the iPhone app, go to <strong>Settings › Account</strong> and turn off the permission to send your content to AI providers. Sutur then stops sending, dictation and file upload until you agree again.</p>
+    <p>In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone. Sutur then stops sending new messages to AI providers from that phone. An answer that already started, your scheduled jobs and your other devices are not affected.</p>
     <h3>Dictation doesn&rsquo;t start on my iPhone.</h3>
     <p>Allow the microphone in <strong>Settings → Sutur</strong>. Sutur uses the microphone only while you dictate.</p>
     <h3>Sign out, or remove a lost phone.</h3>

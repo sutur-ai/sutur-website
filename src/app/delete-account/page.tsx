@@ -20,7 +20,7 @@ export default function DeleteAccount() {
     <p>Asking again doesn&rsquo;t create a second request; you see the same pending request and date.</p>
     <p><strong>If you can&rsquo;t use the app,</strong> write to <Mail /> from the email address on your account.</p>
 
-    <p><strong>Only want to stop something?</strong> You can withdraw your permission for AI providers in <strong>Settings › Account</strong>, turn off Phone files, or disconnect an app, without deleting your account. See <Link href="/privacy">https://sutur.ai/privacy</Link>.</p>
+    <p><strong>Only want to stop something?</strong> You can withdraw your permission for AI providers in <strong>Settings › Account</strong>, turn off Phone files (if your organisation has it), or disconnect an app, without deleting your account. See <Link href="/privacy">https://sutur.ai/privacy</Link>.</p>
 
     <h2>What happens next</h2>
     <p>Sutur staff delete your account by hand <strong>within 30 days</strong> of your request. When they finish, they email you. To cancel before then, write to <Mail /> from the email address on your account.</p>
