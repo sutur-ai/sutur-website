@@ -111,7 +111,7 @@ export default function Privacy() {
 
     <h2>Withdrawing consent and controlling your data</h2>
     <ul>
-      <li><strong>AI providers:</strong> in the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone. Sutur then stops sending new messages to AI providers from that phone. An answer that already started, your scheduled jobs and your other devices are not affected. Your chats stay, but you can&rsquo;t send from that phone until you agree again.</li>
+      <li><strong>AI providers:</strong> in the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone. Sutur then stops sending new messages to AI providers from that phone. An answer that already started, messages already waiting in a chat&rsquo;s queue, your scheduled jobs and your other devices are not affected. Your chats stay, but you can&rsquo;t send from that phone until you agree again.</li>
       <li><strong>Phone files</strong> (a feature your organisation may have): turn the switch off in Phone files in the iPhone or Android app. The agent loses access to the folders at once.</li>
       <li><strong>Connected apps and calendars:</strong> disconnect them in Sutur. This deletes the connection and the credentials Sutur holds. It does not cancel access you granted at the other service; revoke that there. It does not delete earlier chats.</li>
       <li><strong>ChatGPT or Claude plan:</strong> remove the account in Settings to sign out of it.</li>

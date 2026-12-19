@@ -5,8 +5,9 @@ for (const path of ['/privacy', '/terms', '/support', '/delete-account']) {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(path);
     await expect(page.locator('h1')).toHaveCount(1);
-    const widest = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth));
-    expect(widest).toBeLessThanOrEqual(320);
+    // The page clips horizontal overflow (.sx{overflow-x:clip}), so scrollWidth never grows. Measure the elements.
+    const rightmost = await page.evaluate(() => Math.max(...[...document.querySelectorAll('main *')].map((el) => el.getBoundingClientRect().right)));
+    expect(rightmost).toBeLessThanOrEqual(320);
   });
 }
 
