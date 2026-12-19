@@ -153,7 +153,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toContain('within minutes');
   });
   it('names the providers /moa reaches in Discord and WhatsApp chats', () => {
-    expect(text).toContain('In those chats the command /moa sends a message to several AI providers: Anthropic and DeepSeek, both through OpenRouter, and OpenAI.');
+    expect(text).toContain('In those chats the command /moa sends one message to several AI providers at once. The standard setting names OpenAI, and DeepSeek and Anthropic through OpenRouter. Which of them receive the message depends on the AI account in use.');
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
