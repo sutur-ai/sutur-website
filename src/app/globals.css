@@ -313,3 +313,16 @@ button:disabled{cursor:wait;opacity:.65}
 }
 
 @media(max-width:640px){.booking-form-grid{grid-template-columns:minmax(0,1fr)}.booking-form-wide{grid-column:auto}.booking-calendar-heading{align-items:flex-start;flex-direction:column}.booking-calendar-heading>p{text-align:left}.booking-privacy{padding-inline:20px}}
+/* Legal pages (privacy, terms) */
+.legal{padding:clamp(40px,5cqi,80px) 0 0}
+.legal-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(32px,4cqi,56px)}
+.legal-meta{color:var(--muted);font-size:14px;margin:0}
+.legal-body{max-width:46em;color:var(--deep);font-size:16.5px;line-height:1.7}
+.legal-body>p:first-child{font-size:clamp(16.5px,1.1cqi,18.5px);color:var(--deep)}
+.legal-body h2{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;font-size:clamp(20px,1.8cqi,26px);margin:clamp(32px,3cqi,44px) 0 12px}
+.legal-body p{margin:0 0 14px;color:var(--muted)}
+.legal-body ul{margin:0 0 16px;padding-left:22px;color:var(--muted)}
+.legal-body li{margin:0 0 8px}
+.legal-body a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
+.legal-body a:hover{color:var(--orange)}
+.legal-body strong{color:var(--deep);font-weight:700}
