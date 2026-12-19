@@ -90,6 +90,6 @@ it('keeps the AI avatar height automatic and fits non-square marks inside square
     ['capabilities/Hub.module.css', '.node img'],
     ['capabilities/MemoryTree.module.css', '.t-root img'],
     ['capabilities/NightShift.module.css', '.fcard img'],
-    ['capabilities/Photoshop.module.css', '.ps-rafic-l img'],
+    ['capabilities/Photoshop.module.css', '.ps-sutur-l img'],
   ]) expect(rules(file, selector)['object-fit']).toBe('contain');
 });

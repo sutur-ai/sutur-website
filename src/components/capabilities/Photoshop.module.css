@@ -60,9 +60,9 @@
 .stg.o1{animation:sxo1 14s infinite both}.stg.o2{animation:sxo2 14s infinite both}
 @keyframes sxo1{0%,47%{opacity:1}49%,100%{opacity:0}}
 @keyframes sxo2{0%,48%{opacity:0}50%,94%{opacity:1}96%,100%{opacity:0}}
-.ps-rafic{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 clamp(16px,4cqi,36px) clamp(16px,4cqi,36px);background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 14px;font-size:12.5px;font-weight:600}
-.ps-rafic-l{display:inline-flex;align-items:center;gap:10px;position:relative;min-width:250px;height:20px}
-.ps-rafic-l img{object-fit:contain;width:18px;height:18px;border-radius:5px;background:var(--deep);padding:3px}
+.ps-sutur{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 clamp(16px,4cqi,36px) clamp(16px,4cqi,36px);background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 14px;font-size:12.5px;font-weight:600}
+.ps-sutur-l{display:inline-flex;align-items:center;gap:10px;position:relative;min-width:250px;height:20px}
+.ps-sutur-l img{object-fit:contain;width:18px;height:18px;border-radius:5px;background:var(--deep);padding:3px}
 .ps-say{position:absolute;left:46px;top:1px;white-space:nowrap}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:sxping 1.8s ease-out infinite;flex:0 0 8px}
 @keyframes sxping{0%{box-shadow:0 0 0 0 rgba(245,126,32,.55)}100%{box-shadow:0 0 0 9px rgba(245,126,32,0)}}
@@ -77,7 +77,7 @@
 }
 /* Keep the completed headline stage readable when motion is disabled. */
 @media(prefers-reduced-motion:reduce){
-.ps,.ps *,.ps *::before,.ps *::after,.ps-rafic,.ps-rafic *{animation:none!important;transition:none!important}
+.ps,.ps *,.ps *::before,.ps *::after,.ps-sutur,.ps-sutur *{animation:none!important;transition:none!important}
 .stg.o1{opacity:1}
 .stg.o2{opacity:0}
 .ps-type-t{clip-path:inset(0 0 0 0)}
