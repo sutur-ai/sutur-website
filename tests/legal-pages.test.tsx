@@ -41,9 +41,18 @@ it('dates the privacy policy', () => {
   expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-19">');
 });
 
-it('lists the support phone as a dialable link and promises no response time', () => {
+it.each(pages)('%s shows both phone numbers as their own dialable links, US number first', (_path, Page) => {
+  const markup = renderToStaticMarkup(<Page />);
+  const us = '<a href="tel:+15194100617">+1 519 410 0617</a>';
+  const lebanon = '<a href="tel:+9613230063">+961 3 230 063</a>';
+  expect(markup).toContain(us);
+  expect(markup).toContain(lebanon);
+  expect(markup.indexOf(us)).toBeLessThan(markup.indexOf(lebanon));
+  expect(markup.match(/href="tel:/g)).toHaveLength(2);
+});
+
+it('promises no response time on the support page', () => {
   const markup = renderToStaticMarkup(<Support />);
-  expect(markup).toContain('href="tel:+15194100617">+1 519 410 0617</a>');
   expect(markup).not.toMatch(/business days?/i);
   expect(markup).not.toMatch(/we answer within/i);
 });

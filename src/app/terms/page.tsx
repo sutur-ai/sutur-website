@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ADDRESS, COMPANY, LegalPage, Mail } from '../../components/legal/LegalPage';
+import { ADDRESS, COMPANY, LegalPage, Mail, Phones } from '../../components/legal/LegalPage';
 import { pageMetadata } from '../../lib/preview';
 
 export const metadata = pageMetadata({ path: '/terms', title: 'Terms of Service', description: 'The terms that govern your use of Sutur and the sutur.ai website.' });
@@ -59,6 +59,6 @@ export default function Terms() {
     <p>These Terms are governed by the laws of the State of Delaware, USA, without regard to its conflict-of-laws rules, and the courts located in the State of Delaware will have jurisdiction over any dispute, unless a different mandatory law applies to you.</p>
 
     <h2>Contact us</h2>
-    <p>{COMPANY}<br />{ADDRESS}<br /><Mail /></p>
+    <p>{COMPANY}<br />{ADDRESS}<br /><Mail /><br /><Phones /></p>
   </LegalPage>;
 }

@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import { ADDRESS, LegalPage, Mail, Phone } from '../../components/legal/LegalPage';
+import { ADDRESS, LegalPage, Mail, Phones } from '../../components/legal/LegalPage';
 import { pageMetadata } from '../../lib/preview';
 
 export const metadata = pageMetadata({ path: '/support', title: 'Support', description: 'How to reach Sutur support, get started, and fix common problems.' });
 
 export default function Support() {
   return <LegalPage title="Sutur support">
-    <p><strong>Email:</strong> <Mail /><br /><strong>Phone:</strong> <Phone /></p>
+    <p><strong>Email:</strong> <Mail /><br /><strong>Phone:</strong> <Phones /></p>
     <p>This page describes the iPhone app. The Android, Mac and Windows apps show the same web app.</p>
 
     <h2>Getting started</h2>
