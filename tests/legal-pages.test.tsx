@@ -162,7 +162,8 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
     expect(text).toContain('in the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone');
-    expect(text).toContain('Sutur then stops sending new messages to AI providers from that phone. An answer that already started, messages already waiting in a chat’s queue, your scheduled jobs and your other devices are not affected. Your chats stay, but you can’t send from that phone until you agree again.');
+    expect(text).toContain('Sutur then stops sending new messages to AI providers from that phone, and Phone files stops lending that phone’s folders. An answer that already started, messages already waiting in a chat’s queue and your other devices are not affected. Your scheduled jobs still run, but they can’t read that phone’s folders. Your chats stay, but you can’t send from that phone until you agree again.');
+    expect(text).not.toContain('your scheduled jobs and your other devices are not affected');
     expect(text).not.toContain('Sutur then sends nothing');
   });
   it('says on Android the agent reaches lent folders only while Sutur is open', () => {
@@ -260,7 +261,7 @@ describe('privacy policy: the website itself', () => {
 it('says on the support and deletion pages that withdrawal is per phone and Phone files depends on the organisation', () => {
   const support = renderToStaticMarkup(<Support />);
   expect(support).toContain('In the iPhone app or the Android app, go to <strong>Settings › Account</strong> and withdraw your permission for that phone.');
-  expect(support).toContain('An answer that already started, messages already waiting in a chat’s queue, your scheduled jobs and your other devices are not affected. Your chats stay, but you can’t send from that phone until you agree again.</p>');
+  expect(support).toContain('Sutur then stops sending new messages to AI providers from that phone, and Phone files stops lending that phone’s folders. An answer that already started, messages already waiting in a chat’s queue and your other devices are not affected. Your scheduled jobs still run, but they can’t read that phone’s folders. Your chats stay, but you can’t send from that phone until you agree again.</p>');
   expect(support).not.toContain('until you agree again.</p>\n');
   expect(support).toContain('Some organisations have this feature; yours may not. On iPhone, long-press the Sutur icon and choose <strong>Phone files</strong>. On Android the same shortcut appears once your organisation has the feature.');
   expect(support).not.toContain('It asks you before it does anything that matters');
