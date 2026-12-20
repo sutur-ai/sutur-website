@@ -315,5 +315,5 @@ it('removes the Google sign-in profile on deletion and on disconnect, and keeps 
   expect(privacy).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
   const source = readFileSync('src/app/privacy/page.tsx', 'utf8');
   const block = source.slice(source.indexOf('BEGIN starter model block'), source.indexOf('END starter model block'));
-  expect(block).toContain('It never receives Google calendar data that comes through Sutur&rsquo;s own Google client.');
+  expect(block).toContain('The AI provider that Sutur uses never receives Google calendar data that comes through Sutur&rsquo;s own Google client.');
 });
