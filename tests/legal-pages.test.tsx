@@ -295,3 +295,13 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
   expect(addresses.length).toBeGreaterThan(0);
   expect(new Set(addresses)).toEqual(new Set([`mailto:${EMAIL}`]));
 });
+
+it('limits Google calendar data to AI accounts that may not train on it, and lists the Google sign-in profile', () => {
+  const markup = renderToStaticMarkup(<Privacy />);
+  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events.');
+  expect(markup).toContain('It sends them to an AI model provider only when your organisation’s agent uses an AI account you connected whose terms don’t let that provider train its models on your content.');
+  expect(markup).not.toContain('sends them only to the recipients named in this section');
+  expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
+  expect(markup).toContain('Google sign-in profile (name, email address, profile picture)');
+  expect(markup).toContain('Until your account is deleted, or until you disconnect your Google account');
+});
