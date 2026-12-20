@@ -7,7 +7,7 @@ import Support, { metadata as supportMeta } from '../src/app/support/page';
 import DeleteAccount, { metadata as deleteMeta } from '../src/app/delete-account/page';
 
 vi.stubGlobal('React', React);
-const EMAIL = 'g.cronkwright@sutur.ai';
+const EMAIL = 'privacy@sutur.ai';
 const pages = [
   ['/privacy', Privacy, privacyMeta, 'Sutur Privacy Policy'],
   ['/terms', Terms, termsMeta, 'Sutur Terms of Service'],
@@ -267,9 +267,10 @@ describe('privacy policy: the website itself', () => {
     expect(text).toContain('GitHub Pages serves the website.');
     expect(text).toContain('We run no server code on the website.');
   });
-  it('says Google and Microsoft accounts connect through the person’s own client, and makes no Limited Use claim', () => {
-    expect(text).toContain('through a Google Cloud client or a Microsoft app registration that you create yourself');
-    expect(text).not.toMatch(/Limited Use|API Services User Data Policy/);
+  it('says Google connects through Sutur’s client or the person’s own, Microsoft through the person’s own, and ties Limited Use to Sutur’s client', () => {
+    expect(text).toContain('You connect a Google account through Sutur’s own Google client, or through a Google Cloud client that you create yourself.');
+    expect(text).toContain('You connect a Microsoft account through a Microsoft app registration that you create yourself.');
+    expect(text).toContain('When you connect your Google account through Sutur’s own Google client, we ask Google only for');
   });
 });
 
@@ -281,4 +282,16 @@ it('says on the support and deletion pages that withdrawal is per phone and Phon
   expect(support).toContain('Some organisations have this feature; yours may not. On iPhone, long-press the Sutur icon and choose <strong>Phone files</strong>. On Android the same shortcut appears once your organisation has the feature.');
   expect(support).not.toContain('It asks you before it does anything that matters');
   expect(renderToStaticMarkup(<DeleteAccount />)).toContain('turn off Phone files (if your organisation has it)');
+});
+
+it('carries the Google Limited Use statement on the privacy page', () => {
+  const markup = renderToStaticMarkup(<Privacy />);
+  expect(markup).toContain('<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.');
+  expect(markup).toContain('Sutur’s use and transfer to any other app of information received from Google APIs will adhere to the');
+});
+
+it.each(pages)('%s links only the role mailbox', (_path, Page) => {
+  const addresses = renderToStaticMarkup(<Page />).match(/mailto:[^"]+/g) ?? [];
+  expect(addresses.length).toBeGreaterThan(0);
+  expect(new Set(addresses)).toEqual(new Set([`mailto:${EMAIL}`]));
 });
