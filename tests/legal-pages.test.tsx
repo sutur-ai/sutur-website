@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import Privacy, { metadata as privacyMeta } from '../src/app/privacy/page';
@@ -294,4 +295,25 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
   const addresses = renderToStaticMarkup(<Page />).match(/mailto:[^"]+/g) ?? [];
   expect(addresses.length).toBeGreaterThan(0);
   expect(new Set(addresses)).toEqual(new Set([`mailto:${EMAIL}`]));
+});
+
+it('limits Google calendar data to AI accounts that may not train on it, and lists the Google sign-in profile', () => {
+  const markup = renderToStaticMarkup(<Privacy />);
+  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events.');
+  expect(markup).toContain('It sends them to an AI model provider only when your organisation’s agent uses an AI account you connected whose terms don’t let that provider train its models on your content.');
+  expect(markup).not.toContain('sends them only to the recipients named in this section');
+  expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
+  expect(markup).toContain('Google sign-in profile (name, email address, profile picture)');
+  expect(markup).toContain('Until your account is deleted, or until you disconnect your Google account');
+});
+
+it('removes the Google sign-in profile on deletion and on disconnect, and keeps calendar data from the starter model inside its block', () => {
+  const del = renderToStaticMarkup(<DeleteAccount />);
+  expect(del).toContain('If you signed in with Google through Sutur’s own Google client, also the name, email address and profile picture Google gave us.');
+  expect(del).toContain('Disconnecting removes the credentials Sutur holds, and for Google the name, email address and profile picture Google gave us.');
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
+  const source = readFileSync('src/app/privacy/page.tsx', 'utf8');
+  const block = source.slice(source.indexOf('BEGIN starter model block'), source.indexOf('END starter model block'));
+  expect(block).toContain('The AI provider that Sutur uses never receives Google calendar data that comes through Sutur&rsquo;s own Google client.');
 });

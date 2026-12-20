@@ -23,7 +23,7 @@ export default function DeleteAccount() {
     <p>Nothing is deleted the moment you ask; the request starts the staff process below.</p>
 
     <h2>What Sutur staff delete</h2>
-    <p><strong>Your sign-in account.</strong> Your email, password hash, username, two-step secret, recovery codes and sign-in links.</p>
+    <p><strong>Your sign-in account.</strong> Your email, password hash, username, two-step secret, recovery codes and sign-in links. If you signed in with Google through Sutur&rsquo;s own Google client, also the name, email address and profile picture Google gave us.</p>
     <p><strong>Your Sutur account data.</strong></p>
     <ul>
       <li>Your membership of the workspace, and with it:
@@ -44,7 +44,7 @@ export default function DeleteAccount() {
       <li>Your chats, your files and the agent&rsquo;s memory of you.</li>
       <li>The credentials and keys Sutur holds for you in its secrets store, and your push registrations.</li>
     </ul>
-    <p><strong>Elsewhere.</strong> Disconnecting removes the credentials Sutur holds. It does not cancel access you granted at another service, for example Google or Microsoft. You can revoke that in the service&rsquo;s own security settings.</p>
+    <p><strong>Elsewhere.</strong> Disconnecting removes the credentials Sutur holds, and for Google the name, email address and profile picture Google gave us. It does not cancel access you granted at another service, for example Google or Microsoft. You can revoke that in the service&rsquo;s own security settings.</p>
 
     <h2>What is not removed, or not at once</h2>
     <Table head={['What', 'How long']} rows={[
