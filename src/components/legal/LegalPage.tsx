@@ -5,7 +5,7 @@ import styles from './Legal.module.css';
 
 export const COMPANY = 'Sutur Inc.';
 export const ADDRESS = '1755 Highway 24 East, Vittoria, ON N0E 1W0, Canada';
-export const SUPPORT_EMAIL = 'g.cronkwright@sutur.ai';
+export const SUPPORT_EMAIL = 'privacy@sutur.ai';
 
 export function Mail() {
   return <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
