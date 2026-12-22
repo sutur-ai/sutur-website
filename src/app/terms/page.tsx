@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ path: '/terms', title: 'Terms of Service'
 
 export default function Terms() {
   return <LegalPage title="Sutur Terms of Service">
-    <p>Effective <time dateTime="2026-12-19">19 December 2026</time></p>
+    <p>Effective <time dateTime="2026-12-22">22 December 2026</time></p>
     <p>These Terms of Service (&ldquo;Terms&rdquo;) govern your use of <strong>Sutur</strong>, our AI assistant, and the Sutur website at <Link href="/">sutur.ai</Link>, provided by <strong>{COMPANY}</strong> (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By using Sutur or the website, you agree to these Terms. If you use Sutur on behalf of a company, you agree to them on that company&rsquo;s behalf.</p>
 
     <h2>The service</h2>
@@ -17,7 +17,7 @@ export default function Terms() {
 
     <h2>Connected services and authorizations</h2>
     <p>When you connect a third-party service, you authorize Sutur to access and act within that service on your behalf. You confirm that you have the right to connect it and to let Sutur act on it. Your use of each connected service remains subject to that provider&rsquo;s own terms. You can disconnect a service at any time.</p>
-    <p>If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, that provider&rsquo;s terms and privacy policy apply to what is sent to it. Sutur makes no promise about how that provider handles it.</p>
+    <p>If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, you are responsible for that account, and that provider&rsquo;s terms and privacy policy apply to what is sent to it. Sutur makes no promise about how that provider handles it.</p>
 
     <h2>Acceptable use</h2>
     <p>You agree not to use Sutur or the website to:</p>
