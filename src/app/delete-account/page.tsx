@@ -36,6 +36,7 @@ export default function DeleteAccount() {
       </li>
       <li>Your app connections and their stored credentials.</li>
       <li>Your approval decisions and feedback on answers.</li>
+      <li>Your record of agreeing to send calendar events to your AI account.</li>
       <li>Your devices and their push registrations.</li>
       <li>Your web and phone sign-in sessions.</li>
     </ul>

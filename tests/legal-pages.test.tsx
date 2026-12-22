@@ -39,7 +39,7 @@ it('gives the business address on every page', () => {
 });
 
 it('dates the privacy policy', () => {
-  expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-19">');
+  expect(renderToStaticMarkup(<Privacy />)).toContain('Effective <time dateTime="2026-12-22">22 December 2026</time>');
 });
 
 it.each(pages)('%s shows both phone numbers as their own dialable links, US number first', (_path, Page) => {
@@ -121,7 +121,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain(feature);
   });
   it('names the third parties', () => {
-    for (const name of ['OpenRouter', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
+    for (const name of ['OpenRouter', 'Parasail', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
   });
   it('names every push, chat and connected-app recipient', () => {
     for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
@@ -134,15 +134,13 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toMatch(/We require/);
     expect(text).toContain('with zero data retention requested');
   });
-  it('leads with the person’s own account and keeps the starter model in one short block', () => {
-    expect(text.indexOf('<strong>Your own account.</strong>')).toBeLessThan(text.indexOf('<strong>Until you connect an account,</strong>'));
+  it('sends chat content to the account the person or their organisation connects', () => {
+    expect(text).toContain('Who receives it depends on the AI account that you or your organisation connects.');
+    expect(text).toContain('<strong>Your own account.</strong>');
     expect(text).toContain('under your or your organisation’s own agreement with it');
     expect(text).toContain('that provider’s terms and privacy policy apply to it');
     expect(text).toContain('Sutur makes no promise about how that provider handles it.');
     expect(text).not.toMatch(/no responsibility/i);
-    expect(text).toContain('your messages go to an AI provider that Sutur uses, reached through OpenRouter');
-    expect(text).toContain('that host can be DeepSeek or another company');
-    expect(text).toContain('Pictures and documents the agent reads go to Google');
   });
   it('names no model or version and never says content goes only to the person’s own account', () => {
     expect(text).not.toMatch(/V4\.1|Flash|Gemini 3|Sutur supplies/);
@@ -173,7 +171,8 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toContain('within minutes');
   });
   it('names the providers /moa reaches in Discord and WhatsApp chats', () => {
-    expect(text).toContain('In those chats the command /moa sends one message to several AI providers at once. The standard setting names OpenAI, and DeepSeek and Anthropic through OpenRouter. Which of them receive the message depends on the AI account in use.');
+    expect(text).toContain('In some of those chats, the command /moa sends one message to several AI providers at once: OpenAI through a ChatGPT sign-in, and DeepSeek and Anthropic through an OpenRouter key. It reaches a provider only where your organisation’s agent has that sign-in or key.');
+    expect(text).not.toContain('The standard setting names');
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
@@ -209,7 +208,7 @@ it('tells a person on the deletion page they can withdraw without deleting', () 
 describe('terms of service', () => {
   const text = renderToStaticMarkup(<Terms />);
   it('is dated like the privacy policy and names the entity', () => {
-    expect(text).toContain('Effective <time dateTime="2026-12-19">19 December 2026</time>');
+    expect(text).toContain('Effective <time dateTime="2026-12-22">22 December 2026</time>');
     expect(text).toContain('<strong>Sutur Inc.</strong>');
   });
   it('is governed by Delaware law, with the mandatory-law exception kept', () => {
@@ -226,7 +225,7 @@ describe('terms of service', () => {
     expect(text).toContain('your own rules decide which actions it may take without asking');
   });
   it('leaves a person’s own AI account to that provider’s terms and makes no promise for it', () => {
-    expect(text).toContain('If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, that provider&rsquo;s terms'.replace('&rsquo;', '’'));
+    expect(text).toContain('If you connect your own ChatGPT or Claude account, or your own API key from an AI provider, you are responsible for that account, and that provider’s terms and privacy policy apply to what is sent to it.');
     expect(text).toContain('Sutur makes no promise about how that provider handles it.');
     expect(text).not.toMatch(/starter|OpenRouter|DeepSeek/);
   });
@@ -297,23 +296,55 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
   expect(new Set(addresses)).toEqual(new Set([`mailto:${EMAIL}`]));
 });
 
-it('limits Google calendar data to AI accounts that may not train on it, and lists the Google sign-in profile', () => {
+it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
-  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events.');
-  expect(markup).toContain('It sends them to an AI model provider only when your organisation’s agent uses an AI account you connected whose terms don’t let that provider train its models on your content.');
+  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events. The agent reads and changes those events only on your instructions. It sends them to the AI provider behind the AI account you connected, and only after you agree to that on a separate screen when you connect your calendar. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar details, we send them to OpenRouter and Parasail too, only for that check. Notes or files the agent made from your calendar events stay until you delete them. We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
+  expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
   expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
   expect(markup).toContain('Google sign-in profile (name, email address, profile picture)');
   expect(markup).toContain('Until your account is deleted, or until you disconnect your Google account');
 });
 
-it('removes the Google sign-in profile on deletion and on disconnect, and keeps calendar data from the starter model inside its block', () => {
+it('removes the Google sign-in profile on deletion and on disconnect', () => {
   const del = renderToStaticMarkup(<DeleteAccount />);
   expect(del).toContain('If you signed in with Google through Sutur’s own Google client, also the name, email address and profile picture Google gave us.');
   expect(del).toContain('Disconnecting removes the credentials Sutur holds, and for Google the name, email address and profile picture Google gave us.');
+  expect(renderToStaticMarkup(<Privacy />)).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
+});
+
+it('records the agreement to send calendar events, keeps it until the account is deleted and lists it for deletion', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
-  expect(privacy).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
-  const source = readFileSync('src/app/privacy/page.tsx', 'utf8');
-  const block = source.slice(source.indexOf('BEGIN starter model block'), source.indexOf('END starter model block'));
-  expect(block).toContain('The AI provider that Sutur uses never receives Google calendar data that comes through Sutur&rsquo;s own Google client.');
+  expect(privacy).toContain('<strong>Your agreement before you connect Google Calendar</strong>: if you connect your calendar through Sutur’s own Google client, that you agreed to send calendar events to your AI account, the version of the text you saw, and when');
+  expect(privacy).toContain('To show that you agreed before your calendar was connected');
+  expect(privacy).toContain('<td>Your agreement before you connect Google Calendar (that you agreed, the text version and when)</td><td>Until your account is deleted</td>');
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events to your AI account.</li>');
+});
+
+it('discloses the command safety check, what it receives and who receives it', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('<li><strong>Command safety check:</strong> where it is on, an automatic check can read some actions before the agent takes them. On a computer you have paired, these are a command, a script, a web address or text to type and, where a rule names another person, that person’s request to read or change your files. In Discord, with or without a paired computer, these are requests to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
+  expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeGreaterThan(privacy.indexOf('<strong>Web search:</strong>'));
+  expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeLessThan(privacy.indexOf('<strong>Apps you connect.</strong>'));
+});
+
+it('says what is kept of a command safety check and for how long', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('<td>Command safety check: the short reason shown when it asks you first, kept on your organisation’s server with the request</td><td>Removed once the request has been finished for 7 days, when the server next updates its list of requests. Sooner if more than 1,024 requests are finished.</td>');
+});
+
+it.each(['privacy', 'terms', 'support', 'delete-account'])('the public source of /%s names no internal path or file', (name) => {
+  const source = readFileSync(`src/app/${name}/page.tsx`, 'utf8');
+  expect(source).not.toMatch(/deploy[-_/]|recipes\/|skills\/|\.(json|py|go|ya?ml|j2)\b/);
+});
+
+it.each(pages)('%s mentions no starter or Sutur-supplied chat model', (path, Page) => {
+  const source = readFileSync(`src/app${path}/page.tsx`, 'utf8');
+  for (const text of [source, renderToStaticMarkup(<Page />)]) {
+    expect(text).not.toMatch(/starter/i);
+    expect(text).not.toMatch(/until you connect an account/i);
+    expect(text).not.toMatch(/AI provider that Sutur uses/i);
+    expect(text).not.toMatch(/Sutur[- ](supplies|supplied|provides|provided)\b[^.]*(model|AI)/i);
+    expect(text).not.toMatch(/whose account the agent uses|choose to use your own plan/i);
+  }
 });
