@@ -121,7 +121,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain(feature);
   });
   it('names the third parties', () => {
-    for (const name of ['OpenRouter', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
+    for (const name of ['OpenRouter', 'Parasail', 'DeepSeek', 'Google', 'Apple', 'Cloudflare', 'Amazon Web Services', 'Hetzner', 'OpenAI', 'Anthropic']) expect(text).toContain(name);
   });
   it('names every push, chat and connected-app recipient', () => {
     for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
@@ -297,7 +297,7 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
-  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events. The agent reads and changes those events only on your instructions. It sends them to the AI provider behind the AI account you connected, and only after you agree to that on a separate screen when you connect your calendar. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Notes or files the agent made from your calendar events stay until you delete them. We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
+  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events. The agent reads and changes those events only on your instructions. It sends them to the AI provider behind the AI account you connected, and only after you agree to that on a separate screen when you connect your calendar. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar details, we send them to OpenRouter and Parasail too, only for that check. Notes or files the agent made from your calendar events stay until you delete them. We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
   expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
@@ -310,6 +310,21 @@ it('removes the Google sign-in profile on deletion and on disconnect', () => {
   expect(del).toContain('If you signed in with Google through Sutur’s own Google client, also the name, email address and profile picture Google gave us.');
   expect(del).toContain('Disconnecting removes the credentials Sutur holds, and for Google the name, email address and profile picture Google gave us.');
   expect(renderToStaticMarkup(<Privacy />)).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
+});
+
+it('records the agreement to send calendar events, keeps it until the account is deleted and lists it for deletion', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('<strong>Your agreement before you connect Google Calendar</strong>: if you connect your calendar through Sutur’s own Google client, that you agreed to send calendar events to your AI account, the version of the text you saw, and when');
+  expect(privacy).toContain('To show that you agreed before your calendar was connected');
+  expect(privacy).toContain('<td>Your agreement before you connect Google Calendar (that you agreed, the text version and when)</td><td>Until your account is deleted</td>');
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events to your AI account.</li>');
+});
+
+it('discloses the command safety check, what it receives and who receives it', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('<li><strong>Command safety check:</strong> if you pair your computer, an automatic check can read what the agent wants to do there before it happens: a command, a script, a web address or text to type. In Discord, it can also read a request to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
+  expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeGreaterThan(privacy.indexOf('<strong>Web search:</strong>'));
+  expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeLessThan(privacy.indexOf('<strong>Apps you connect.</strong>'));
 });
 
 it.each(pages)('%s mentions no starter or Sutur-supplied chat model', (path, Page) => {
