@@ -171,7 +171,8 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toContain('within minutes');
   });
   it('names the providers /moa reaches in Discord and WhatsApp chats', () => {
-    expect(text).toContain('In those chats the command /moa sends one message to several AI providers at once. The standard setting names OpenAI, and DeepSeek and Anthropic through OpenRouter. Which of them receive the message depends on the AI account in use.');
+    expect(text).toContain('In some of those chats, the command /moa sends one message to several AI providers at once: OpenAI through a ChatGPT sign-in, and DeepSeek and Anthropic through an OpenRouter key. It reaches a provider only where your organisation’s agent has that sign-in or key.');
+    expect(text).not.toContain('The standard setting names');
   });
   it('says how to withdraw consent to AI providers', () => {
     expect(text).toContain('<strong>Settings › Account</strong>');
@@ -322,9 +323,20 @@ it('records the agreement to send calendar events, keeps it until the account is
 
 it('discloses the command safety check, what it receives and who receives it', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
-  expect(privacy).toContain('<li><strong>Command safety check:</strong> if you pair your computer, an automatic check can read what the agent wants to do there before it happens: a command, a script, a web address or text to type. In Discord, it can also read a request to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
+  expect(privacy).toContain('<li><strong>Command safety check:</strong> where it is on, an automatic check can read some actions before the agent takes them. On a computer you have paired, these are a command, a script, a web address or text to type and, where a rule names another person, that person’s request to read or change your files. In Discord, with or without a paired computer, these are requests to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
   expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeGreaterThan(privacy.indexOf('<strong>Web search:</strong>'));
   expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeLessThan(privacy.indexOf('<strong>Apps you connect.</strong>'));
+});
+
+it('says what is kept of a command safety check and for how long', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain('<td>Command safety check: the short reason shown when it asks you first, kept on your organisation’s server with the request</td><td>Removed once the request has been finished for 7 days, when the server next updates its list of requests. Sooner if more than 1,024 requests are finished.</td>');
+  expect(privacy).toContain('<td>Command safety check: a server log line with the result and the time taken, without the content checked</td><td>No set period. Older lines are removed as the log reaches its size limit of 30 MB.</td>');
+});
+
+it.each(['privacy', 'terms', 'support', 'delete-account'])('the public source of /%s names no internal path or file', (name) => {
+  const source = readFileSync(`src/app/${name}/page.tsx`, 'utf8');
+  expect(source).not.toMatch(/deploy[-_/]|recipes\/|skills\/|\.(json|py|go|ya?ml|j2)\b/);
 });
 
 it.each(pages)('%s mentions no starter or Sutur-supplied chat model', (path, Page) => {
