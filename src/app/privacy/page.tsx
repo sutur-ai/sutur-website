@@ -90,7 +90,6 @@ export default function Privacy() {
       ['Google sign-in profile (name, email address, profile picture)', 'Until your account is deleted, or until you disconnect your Google account'],
       ['Your agreement before you connect Google Calendar (that you agreed, the text version and when)', 'Until your account is deleted'],
       ['Command safety check: the short reason shown when it asks you first, kept on your organisation’s server with the request', 'Removed once the request has been finished for 7 days, when the server next updates its list of requests. Sooner if more than 1,024 requests are finished.'],
-      ['Command safety check: a server log line with the result and the time taken, without the content checked', 'No set period. Older lines are removed as the log reaches its size limit of 30 MB.'],
       ['Web sign-in sessions', 'End after 30 days without use, and after 90 days in any case'],
       ['iPhone and Android device sessions', 'End after 30 days without use, or when you sign out or remove the device'],
       ['Push registrations', 'Removed with the device, or when Apple or Google reports the token is no longer valid'],

@@ -331,7 +331,6 @@ it('discloses the command safety check, what it receives and who receives it', (
 it('says what is kept of a command safety check and for how long', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
   expect(privacy).toContain('<td>Command safety check: the short reason shown when it asks you first, kept on your organisation’s server with the request</td><td>Removed once the request has been finished for 7 days, when the server next updates its list of requests. Sooner if more than 1,024 requests are finished.</td>');
-  expect(privacy).toContain('<td>Command safety check: a server log line with the result and the time taken, without the content checked</td><td>No set period. Older lines are removed as the log reaches its size limit of 30 MB.</td>');
 });
 
 it.each(['privacy', 'terms', 'support', 'delete-account'])('the public source of /%s names no internal path or file', (name) => {
