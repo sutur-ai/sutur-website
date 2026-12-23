@@ -73,9 +73,10 @@ describe('/privacy/chrome-extension', () => {
   });
 });
 
-// Reads the export, so it runs only after `npm run build`, like the rendered-JPEG test in og-metadata.
+// Reads the export, so it is skipped before `npm run build`. The deploy workflow runs it again after the build with
+// REQUIRE_BUILD=1, where a missing export fails.
 const built = new URL('../out/privacy/chrome-extension/index.html', import.meta.url);
-it.skipIf(!existsSync(built))('builds the page with its own title and share URL', () => {
+it.skipIf(!existsSync(built) && process.env.REQUIRE_BUILD !== '1')('builds the page with its own title and share URL', () => {
   const html = readFileSync(built, 'utf8');
   const url = 'https://sutur.ai/privacy/chrome-extension/';
   expect(html).toContain(`<title>${TITLE}</title>`);
