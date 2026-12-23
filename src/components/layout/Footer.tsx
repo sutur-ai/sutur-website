@@ -1,4 +1,4 @@
-export function Footer({ home = '' }: { home?: string }) { return (
+export function Footer() { return (
 <footer className="foot">
 <div className="wrap">
 <div className="foot-top">
@@ -11,15 +11,15 @@ export function Footer({ home = '' }: { home?: string }) { return (
 </div>
 <nav className="foot-col" aria-label="Product">
 <h3>Product</h3>
-<a href={`${home}#what`}>What Rafic does</a>
-<a href={`${home}#teams`}>Use cases</a>
-<a href={`${home}#control`}>Control</a>
-<a href={`${home}#start`}>How you start</a>
-<a href={`${home}#faq`}>FAQ</a>
+<a href="#what">What Rafic does</a>
+<a href="#teams">Use cases</a>
+<a href="#control">Control</a>
+<a href="#start">How you start</a>
+<a href="#faq">FAQ</a>
 </nav>
 <nav className="foot-col" aria-label="Company">
 <h3>Company</h3>
-<a href={`${home}#book`}>Book a demo</a>
+<a href="#book">Book a demo</a>
 <a href="tel:+9613230063">+961 3 230 063</a>
 </nav>
 </div>

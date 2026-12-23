@@ -3,10 +3,8 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import ExtensionPrivacy, { metadata } from '../src/app/privacy/chrome-extension/page';
-import { metadata as siteMetadata } from '../src/app/layout';
 import nextConfig from '../next.config';
 
-vi.mock('next/font/local', () => ({ default: () => ({ variable: 'local-font' }) }));
 vi.stubGlobal('React', React);
 
 const TITLE = 'Sutur Chrome extension: Privacy Policy';
@@ -25,10 +23,11 @@ describe('/privacy/chrome-extension', () => {
   });
 
   // A page without its own openGraph and twitter inherits the layout's, and a shared link previews as the homepage.
-  it('previews as itself when shared, with the site artwork', () => {
-    const card = { title: TITLE, description: metadata.description, images: siteMetadata.openGraph?.images };
+  // No image: the site artwork carries the old product name.
+  it('previews as itself when shared, with no image', () => {
+    const card = { title: TITLE, description: metadata.description };
     expect(metadata.openGraph).toEqual({ type: 'website', siteName: 'Sutur', url: '/privacy/chrome-extension/', ...card });
-    expect(metadata.twitter).toEqual({ card: 'summary_large_image', ...card });
+    expect(metadata.twitter).toEqual({ card: 'summary', ...card });
   });
 
   it('is exported as a directory index, so the URL works with and without a trailing slash', () => {
@@ -62,14 +61,15 @@ describe('/privacy/chrome-extension', () => {
     expect(markup).not.toContain('SUTUR-');
   });
 
-  it('calls the product Sutur in its own text', () => {
-    expect(article).toContain('Sutur');
-    expect(article).not.toMatch(/rafic/i);
+  it('calls the product Sutur, header, footer and metadata included', () => {
+    expect(markup).toContain('alt="Sutur"');
+    expect(markup).toContain('© 2026 Sutur.');
+    expect(markup).not.toMatch(/rafic/i);
+    expect(JSON.stringify(metadata)).not.toMatch(/rafic/i);
   });
 
-  it('points the shared header and footer anchors back to the homepage', () => {
-    for (const id of ['top', 'what', 'teams', 'control', 'start', 'faq', 'book']) expect(markup).toContain(`href="/#${id}"`);
-    expect(markup).not.toMatch(/href="#/);
+  it('links nowhere on the site, whose other pages carry the old product name', () => {
+    expect(markup).not.toMatch(/<a\b[^>]*href="[/#]/);
   });
 });
 
@@ -83,4 +83,6 @@ it.skipIf(!existsSync(built))('builds the page with its own title and share URL'
   expect(html).toContain(`<meta property="og:url" content="${url}"/>`);
   expect(html).toContain(`<meta property="og:title" content="${TITLE}"/>`);
   expect(html).toContain(`<meta name="twitter:title" content="${TITLE}"/>`);
+  expect(html).not.toMatch(/(og|twitter):image/);
+  expect(html.match(/.{0,60}rafic.{0,60}/gi)).toBeNull();
 });

@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import { Footer } from '../../../components/layout/Footer';
-import { Header } from '../../../components/layout/Header';
 import { SectionShell } from '../../../components/layout/SectionShell';
 import styles from './page.module.css';
 
@@ -11,14 +9,13 @@ const EMAIL = 'privacy@sutur.ai';
 const title = 'Sutur Chrome extension: Privacy Policy';
 const description = 'What the Sutur extension for Google Chrome handles, where that data goes, how long it is kept and what you can do about it.';
 const path = '/privacy/chrome-extension/';
-// The site artwork, as in layout.tsx, which may not export it: a page's openGraph and twitter replace the layout's whole object.
-const images = [{ url: '/og.jpg', type: 'image/jpeg', width: 1200, height: 630, alt: 'Rafic by Sutur: Rafic does the work. You approve what matters.' }];
+// The header, footer and share card are this page's own: the site's carry the old product name, and so does its artwork.
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: path },
-  openGraph: { type: 'website', siteName: 'Sutur', title, description, url: path, images },
-  twitter: { card: 'summary_large_image', title, description, images },
+  openGraph: { type: 'website', siteName: 'Sutur', title, description, url: path },
+  twitter: { card: 'summary', title, description },
 };
 
 const handled: [string, string][] = [
@@ -35,7 +32,7 @@ function Mail() {
 
 export default function ExtensionPrivacy() {
   return <div className="sx"><div className="page">
-    <Header home="/" />
+    <header className="nav"><div className="wrap nav-in"><img className="nav-brand" src="/brand/sutur-wordmark-deep.webp" width={265} height={96} alt="Sutur" /></div></header>
     <main>
       <SectionShell id="top" className={`wrap ${styles.page}`}>
         <article className={styles.text}>
@@ -101,6 +98,6 @@ export default function ExtensionPrivacy() {
         </article>
       </SectionShell>
     </main>
-    <Footer home="/" />
+    <footer className={styles.foot}><div className="wrap">© 2026 Sutur. All rights reserved.</div></footer>
   </div></div>;
 }
