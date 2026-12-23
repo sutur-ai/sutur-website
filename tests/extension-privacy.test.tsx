@@ -1,11 +1,15 @@
+import { existsSync, readFileSync } from 'node:fs';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import ExtensionPrivacy, { metadata } from '../src/app/privacy/chrome-extension/page';
+import { metadata as siteMetadata } from '../src/app/layout';
 import nextConfig from '../next.config';
 
+vi.mock('next/font/local', () => ({ default: () => ({ variable: 'local-font' }) }));
 vi.stubGlobal('React', React);
 
+const TITLE = 'Sutur Chrome extension: Privacy Policy';
 const markup = renderToStaticMarkup(<ExtensionPrivacy />);
 const article = markup.match(/<article[^>]*>[\s\S]*<\/article>/)?.[0] ?? '';
 
@@ -16,8 +20,15 @@ describe('/privacy/chrome-extension', () => {
   });
 
   it('has its own title and canonical path', () => {
-    expect(metadata.title).toEqual({ absolute: 'Sutur Chrome extension: Privacy Policy' });
-    expect(metadata.alternates?.canonical).toBe('/privacy/chrome-extension');
+    expect(metadata.title).toEqual({ absolute: TITLE });
+    expect(metadata.alternates?.canonical).toBe('/privacy/chrome-extension/');
+  });
+
+  // A page without its own openGraph and twitter inherits the layout's, and a shared link previews as the homepage.
+  it('previews as itself when shared, with the site artwork', () => {
+    const card = { title: TITLE, description: metadata.description, images: siteMetadata.openGraph?.images };
+    expect(metadata.openGraph).toEqual({ type: 'website', siteName: 'Sutur', url: '/privacy/chrome-extension/', ...card });
+    expect(metadata.twitter).toEqual({ card: 'summary_large_image', ...card });
   });
 
   it('is exported as a directory index, so the URL works with and without a trailing slash', () => {
@@ -60,4 +71,16 @@ describe('/privacy/chrome-extension', () => {
     for (const id of ['top', 'what', 'teams', 'control', 'start', 'faq', 'book']) expect(markup).toContain(`href="/#${id}"`);
     expect(markup).not.toMatch(/href="#/);
   });
+});
+
+// Reads the export, so it runs only after `npm run build`, like the rendered-JPEG test in og-metadata.
+const built = new URL('../out/privacy/chrome-extension/index.html', import.meta.url);
+it.skipIf(!existsSync(built))('builds the page with its own title and share URL', () => {
+  const html = readFileSync(built, 'utf8');
+  const url = 'https://sutur.ai/privacy/chrome-extension/';
+  expect(html).toContain(`<title>${TITLE}</title>`);
+  expect(html).toContain(`<link rel="canonical" href="${url}"/>`);
+  expect(html).toContain(`<meta property="og:url" content="${url}"/>`);
+  expect(html).toContain(`<meta property="og:title" content="${TITLE}"/>`);
+  expect(html).toContain(`<meta name="twitter:title" content="${TITLE}"/>`);
 });

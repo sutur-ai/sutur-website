@@ -8,10 +8,17 @@ import styles from './page.module.css';
 const EFFECTIVE = { iso: '2026-12-23', label: '23 December 2026' };
 const EMAIL = 'privacy@sutur.ai';
 
+const title = 'Sutur Chrome extension: Privacy Policy';
+const description = 'What the Sutur extension for Google Chrome handles, where that data goes, how long it is kept and what you can do about it.';
+const path = '/privacy/chrome-extension/';
+// The site artwork, as in layout.tsx, which may not export it: a page's openGraph and twitter replace the layout's whole object.
+const images = [{ url: '/og.jpg', type: 'image/jpeg', width: 1200, height: 630, alt: 'Rafic by Sutur: Rafic does the work. You approve what matters.' }];
 export const metadata: Metadata = {
-  title: { absolute: 'Sutur Chrome extension: Privacy Policy' },
-  description: 'What the Sutur extension for Google Chrome handles, where that data goes, how long it is kept and what you can do about it.',
-  alternates: { canonical: '/privacy/chrome-extension' },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: path },
+  openGraph: { type: 'website', siteName: 'Sutur', title, description, url: path, images },
+  twitter: { card: 'summary_large_image', title, description, images },
 };
 
 const handled: [string, string][] = [
