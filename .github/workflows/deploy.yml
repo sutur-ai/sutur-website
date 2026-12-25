@@ -29,6 +29,9 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_CALENDLY_URL: ${{ vars.NEXT_PUBLIC_CALENDLY_URL }}
+      - run: npx vitest run tests/extension-privacy.test.tsx
+        env:
+          REQUIRE_BUILD: '1'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

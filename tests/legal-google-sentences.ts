@@ -1,0 +1,62 @@
+// Every visible sentence on the four legal pages that mentions Google, in page order.
+// Google verifies these claims. Before you change this list, check the new sentence
+// against what the product does: Sutur keeps no Google profile and nobody signs in
+// to Sutur with Google.
+export const GOOGLE_SENTENCES: Record<string, string[]> = {
+  "/privacy": [
+    "Notification details: the push token Apple (iPhone) or Google (Android) gives your phone, or your browser’s push address, and the public key your phone or browser uses to decrypt notifications",
+    "Calendar: if you connect a Google or Microsoft calendar, the meetings the agent reads, and any event it creates or changes on your instruction",
+    "Email your agent sends with Gmail: if you connect Google through Sutur’s own Google client, the recipients, subject, text and any attachments of the emails it sends for you",
+    "Google Drive files: if you connect Google through Sutur’s own Google client, the names, ids and contents of the files you pick, and of the files the agent creates",
+    "Your agreement before you connect Google: if you connect Google through Sutur’s own Google client, that you agreed to send calendar events, sent emails and picked Drive files to your AI account, the version of the text you saw, and when",
+    "To show that you agreed before your Google account was connected",
+    "Connect your own ChatGPT or Claude account, or your own API key (OpenRouter, OpenAI, Anthropic, Google, xAI, DeepSeek, Z.ai, Moonshot AI (Kimi), MiniMax or Alibaba Cloud (Qwen)).",
+    "OpenRouter passes the audio to Microsoft, ElevenLabs and Google: a voice note on a server with hosted transcription, dictation by a person who speaks Lebanese Arabic on such a server, and a Rooms voice note from a person with no server of their own.",
+    "Google.",
+    "Google’s Firebase Cloud Messaging delivers notifications to the Android app.",
+    "Google holds it for up to 12 hours if your phone is off.",
+    "If you turn on notifications in a browser, the push service of that browser (Google, Mozilla, Apple or Microsoft) receives your browser’s push address and an encrypted message that only your browser can read.",
+    "If you connect another service, including Google (Calendar, Gmail and Drive) or a Microsoft calendar, the agent sends it what your tasks need, on your instructions.",
+    "You connect a Google account through Sutur’s own Google client, or through a Google Cloud client that you create yourself.",
+    "Either way, you can revoke that access at Google or Microsoft.",
+    "Google user data.",
+    "When you connect your Google account through Sutur’s own Google client, we ask Google for the three permissions below.",
+    "The sign-in also asks for your basic profile (your name, email address and profile picture), and Google shows this on its own page.",
+    "Sutur does not keep this profile, and connecting Google does not sign you in to Sutur.",
+    "It reads and changes the events in your main Google calendar, to show your day and to schedule for you.",
+    "A sent email goes to Google and to the people you address, with its recipients, subject, text and any attachments.",
+    "Google Drive, picked and created files only.",
+    "You pick files in Sutur on the web, on Google’s own page.",
+    "Google tells Sutur the ids of the files you picked, your organisation’s agent reads their names, and both are added to your message.",
+    "You can leave Gmail or Drive unticked on Google’s page.",
+    "Google Calendar must stay ticked for the connection to work.",
+    "Before you continue to Google, Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account you connected.",
+    "Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account.",
+    "We don’t use Google user data to train AI models.",
+    "The Google sign-in is kept on your organisation’s server until you delete the app.",
+    "To disconnect Google, see Withdrawing consent and controlling your data below.",
+    "We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.",
+    "Sutur’s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.",
+    "That covers all Google data named here: your calendar events, the emails your agent sends, and the Drive files you pick or it creates.",
+    "Your agreement before you connect Google (that you agreed, the text version and when)",
+    "Google sign-in tokens (they let the agent reach your Google account)",
+    "Kept on your organisation’s server until you delete the Google app in Sutur or your account is deleted.",
+    "Google Drive files you pick or the agent creates",
+    "The files stay in your Google Drive.",
+    "A Google Drive pick on its way to your message",
+    "Removed with the device, or when Apple or Google reports the token is no longer valid",
+    "For a Google account connected through Sutur’s own Google client, open it in Apps and press Delete.",
+    "Sutur then also asks Google to revoke the access.",
+    "If your Google Account still lists Sutur under third-party access, remove it there.",
+    "It does not delete earlier chats, emails already sent or files in your Google Drive."
+  ],
+  "/terms": [],
+  "/support": [],
+  "/delete-account": [
+    "For a Google account connected through Sutur’s own Google client, deleting the app in Sutur (in Apps, press Delete) also asks Google to revoke Sutur’s access.",
+    "You can do that before you ask to delete your account, and check your Google Account’s third-party access afterwards.",
+    "Emails your agent sent from your Gmail, and files in your Google Drive, including files the agent created",
+    "They stay in your Google account, and with the people who received them.",
+    "Deleting your Sutur account does not remove them; delete them in Gmail or Google Drive."
+  ]
+};
