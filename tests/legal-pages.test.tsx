@@ -298,7 +298,9 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
-  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and, if you connect your calendar, your calendar events. The agent reads and changes those events only on your instructions. It sends them to the AI provider behind the AI account you connected, and only after you agree to that on a separate screen when you connect your calendar. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar details, we send them to OpenRouter and Parasail too, only for that check. Notes or files the agent made from your calendar events stay until you delete them. We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
+  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and for the three permissions below. The agent uses them only on your instructions:');
+  expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account you connected. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
+  expect(markup).toContain('We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
   expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
@@ -313,17 +315,17 @@ it('removes the Google sign-in profile on deletion and on disconnect', () => {
   expect(renderToStaticMarkup(<Privacy />)).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
 });
 
-it('records the agreement to send calendar events, keeps it until the account is deleted and lists it for deletion', () => {
+it('records the agreement to send Google data, keeps it until the account is deleted and lists it for deletion', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
-  expect(privacy).toContain('<strong>Your agreement before you connect Google Calendar</strong>: if you connect your calendar through Sutur’s own Google client, that you agreed to send calendar events to your AI account, the version of the text you saw, and when');
-  expect(privacy).toContain('To show that you agreed before your calendar was connected');
-  expect(privacy).toContain('<td>Your agreement before you connect Google Calendar (that you agreed, the text version and when)</td><td>Until your account is deleted</td>');
-  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events to your AI account.</li>');
+  expect(privacy).toContain('<strong>Your agreement before you connect Google</strong>: if you connect Google through Sutur’s own Google client, that you agreed to send calendar events, sent emails and picked Drive files to your AI account, the version of the text you saw, and when');
+  expect(privacy).toContain('To show that you agreed before your Google account was connected');
+  expect(privacy).toContain('<td>Your agreement before you connect Google (that you agreed, the text version and when)</td><td>Until your account is deleted</td>');
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events, sent emails and picked Drive files to your AI account.</li>');
 });
 
 it('discloses the command safety check, what it receives and who receives it', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
-  expect(privacy).toContain('<li><strong>Command safety check:</strong> where it is on, an automatic check can read some actions before the agent takes them. On a computer you have paired, these are a command, a script, a web address or text to type and, where a rule names another person, that person’s request to read or change your files. In Discord, with or without a paired computer, these are requests to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
+  expect(privacy).toContain('<li><strong>Command safety check:</strong> where it is on, an automatic check can read some actions before the agent takes them. On a computer you have paired, these are a command, a script, a web address or text to type and, where a rule names another person, that person’s request to read or change your files. In Discord, with or without a paired computer, these are requests to delete a message or change a role, where you have allowed that without being asked each time. The check only decides whether the agent may go ahead, must ask you first, or must not do it. It receives the action, with details such as the folder, the app or a file path, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person’s recent messages. It can contain calendar, email or Drive file details if any of these do. It goes through OpenRouter to Parasail, which runs a DeepSeek model for it. This holds whichever AI account you use.</li>');
   expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeGreaterThan(privacy.indexOf('<strong>Web search:</strong>'));
   expect(privacy.indexOf('<strong>Command safety check:</strong>')).toBeLessThan(privacy.indexOf('<strong>Apps you connect.</strong>'));
 });
@@ -347,4 +349,50 @@ it.each(pages)('%s mentions no starter or Sutur-supplied chat model', (path, Pag
     expect(text).not.toMatch(/Sutur[- ](supplies|supplied|provides|provided)\b[^.]*(model|AI)/i);
     expect(text).not.toMatch(/whose account the agent uses|choose to use your own plan/i);
   }
+});
+
+describe('Google user data: Gmail sending and Drive files (SUTUR-3229)', () => {
+  const privacy = renderToStaticMarkup(<Privacy />);
+  const del = renderToStaticMarkup(<DeleteAccount />);
+
+  it('lists sent email and Drive files in what we collect', () => {
+    expect(privacy).toContain('<strong>Email your agent sends with Gmail</strong>');
+    expect(privacy).toContain('<strong>Google Drive files</strong>');
+  });
+
+  it('says Gmail is send only, and what the agent does before a send', () => {
+    expect(privacy).toContain('<strong>Gmail, sending only.</strong>');
+    expect(privacy).toContain('This permission cannot read, search or draft your mail.');
+    expect(privacy).toContain('By default, the agent is instructed to show you the recipients, subject and text first and to send only after you say yes. You can tell it to send without asking.');
+  });
+
+  it('limits Drive to the files picked or created, and says where they are picked', () => {
+    expect(privacy).toContain('<strong>Google Drive, picked and created files only.</strong>');
+    expect(privacy).toContain('It cannot open your other files.');
+    expect(privacy).toContain('You pick files in Sutur on the web, on Google’s own page.');
+  });
+
+  it('says how long each kind of Google data is kept', () => {
+    for (const row of ['Google sign-in tokens', 'Emails your agent sends with Gmail', 'Google Drive files you pick or the agent creates', 'A Google Drive pick on its way to your message']) {
+      expect(privacy).toContain(`<td>${row}`);
+    }
+  });
+
+  it('makes the Limited Use statement cover all Google data', () => {
+    expect(privacy).toContain('including the Limited Use requirements. That covers all Google data named here: your calendar events, the emails your agent sends, the Drive files you pick or it creates, and your name, email address and profile picture.');
+  });
+
+  it('says how to disconnect Google: Delete revokes, Turn off keeps the sign-in', () => {
+    expect(privacy).toContain('open it in Apps and press <strong>Delete</strong>. Sutur then also asks Google to revoke the access. <strong>Turn off</strong> only stops the agent from using it and keeps the sign-in.');
+    expect(del).toContain('deleting the app in Sutur (in Apps, press <strong>Delete</strong>) also asks Google to revoke Sutur’s access.');
+    expect(del).not.toContain('It does not cancel access you granted at another service, for example Google or Microsoft.');
+  });
+
+  it('says account deletion leaves sent emails and Drive files in the Google account', () => {
+    expect(del).toContain('Emails your agent sent from your Gmail, and files in your Google Drive, including files the agent created');
+  });
+
+  it('describes nothing that is not built', () => {
+    expect(privacy + del).not.toMatch(/photo (sorting|library)|sorts? your photos/i);
+  });
 });

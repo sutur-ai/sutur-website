@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Phones } from '../../../components/legal/LegalPage';
 import { SectionShell } from '../../../components/layout/SectionShell';
 import styles from './page.module.css';
 
@@ -94,7 +95,7 @@ export default function ExtensionPrivacy() {
           <p>We post changes on this page with a new effective date. If the extension starts to handle data differently, it will tell you in the extension before it does.</p>
 
           <h2>Contact</h2>
-          <p>Sutur Inc.<br />1755 Highway 24 East, Vittoria, ON N0E 1W0, Canada<br />Privacy: <Mail /><br />Phone: <a className="nowrap" href="tel:+15194100617">+1 519 410 0617</a> · <a className="nowrap" href="tel:+9613230063">+961 3 230 063</a></p>
+          <p>Sutur Inc.<br />1755 Highway 24 East, Vittoria, ON N0E 1W0, Canada<br />Privacy: <Mail /><br />Phone: <Phones /></p>
         </article>
       </SectionShell>
     </main>
