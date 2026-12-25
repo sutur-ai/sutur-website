@@ -270,7 +270,7 @@ describe('privacy policy: the website itself', () => {
   it('says Google connects through Sutur’s client or the person’s own, Microsoft through the person’s own, and ties Limited Use to Sutur’s client', () => {
     expect(text).toContain('You connect a Google account through Sutur’s own Google client, or through a Google Cloud client that you create yourself.');
     expect(text).toContain('You connect a Microsoft account through a Microsoft app registration that you create yourself.');
-    expect(text).toContain('When you connect your Google account through Sutur’s own Google client, we ask Google only for');
+    expect(text).toContain('When you connect your Google account through Sutur’s own Google client, we ask Google for');
   });
 });
 
@@ -298,21 +298,22 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
-  expect(markup).toContain('we ask Google only for your name, email address and profile picture to sign you in, and for the three permissions below. The agent uses them only on your instructions:');
+  expect(markup).toContain('we ask Google for the three permissions below. The sign-in also asks for your basic profile: your name, email address and profile picture. Google shows all of these on its own page. Sutur does not keep your name, email address or profile picture, and connecting Google does not sign you in to Sutur. The agent uses the three permissions only on your instructions:');
   expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account you connected. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
   expect(markup).toContain('We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
-  expect(markup).toContain('<strong>Your Google sign-in profile</strong>');
-  expect(markup).toContain('Google sign-in profile (name, email address, profile picture)');
-  expect(markup).toContain('Until your account is deleted, or until you disconnect your Google account');
 });
 
-it('removes the Google sign-in profile on deletion and on disconnect', () => {
-  const del = renderToStaticMarkup(<DeleteAccount />);
-  expect(del).toContain('If you signed in with Google through Sutur’s own Google client, also the name, email address and profile picture Google gave us.');
-  expect(del).toContain('Disconnecting removes the credentials Sutur holds, and for Google the name, email address and profile picture Google gave us.');
-  expect(renderToStaticMarkup(<Privacy />)).toContain('This deletes the connection and the credentials Sutur holds, and for a Google account connected through Sutur’s own Google client, the name, email address and profile picture Google gave us.');
+it('never says that Sutur keeps a Google profile or signs anyone in with Google (SUTUR-1225)', () => {
+  const disclaimer = 'The sign-in also asks for your basic profile: your name, email address and profile picture. Google shows all of these on its own page. Sutur does not keep your name, email address or profile picture, and connecting Google does not sign you in to Sutur.';
+  const privacy = renderToStaticMarkup(<Privacy />);
+  expect(privacy).toContain(disclaimer);
+  for (const markup of [privacy.replace(disclaimer, ''), ...[<DeleteAccount key="d" />, <Support key="s" />, <Terms key="t" />].map((page) => renderToStaticMarkup(page))]) {
+    expect(markup).not.toMatch(/profile picture|Google sign-in profile/i);
+    expect(markup).not.toMatch(/(sign(s|ed)?|log(s|ged)?) (you )?in (to Sutur )?(with|through|using) (your )?Google/i);
+    expect(markup).not.toMatch(/Google (gives|gave) us/i);
+  }
 });
 
 it('records the agreement to send Google data, keeps it until the account is deleted and lists it for deletion', () => {
@@ -379,7 +380,7 @@ describe('Google user data: Gmail sending and Drive files (SUTUR-3229)', () => {
   });
 
   it('makes the Limited Use statement cover all Google data', () => {
-    expect(privacy).toContain('including the Limited Use requirements. That covers all Google data named here: your calendar events, the emails your agent sends, the Drive files you pick or it creates, and your name, email address and profile picture.');
+    expect(privacy).toContain('including the Limited Use requirements. That covers all Google data named here: your calendar events, the emails your agent sends, and the Drive files you pick or it creates.');
   });
 
   it('says how to disconnect Google: Delete revokes, Turn off keeps the sign-in', () => {
