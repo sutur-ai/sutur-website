@@ -6,6 +6,7 @@ import Privacy, { metadata as privacyMeta } from '../src/app/privacy/page';
 import Terms, { metadata as termsMeta } from '../src/app/terms/page';
 import Support, { metadata as supportMeta } from '../src/app/support/page';
 import DeleteAccount, { metadata as deleteMeta } from '../src/app/delete-account/page';
+import { GOOGLE_SENTENCES } from './legal-google-sentences';
 
 vi.stubGlobal('React', React);
 const EMAIL = 'privacy@sutur.ai';
@@ -298,7 +299,7 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
-  expect(markup).toContain('we ask Google for the three permissions below. The sign-in also asks for your basic profile: your name, email address and profile picture. Google shows all of these on its own page. Sutur does not keep your name, email address or profile picture, and connecting Google does not sign you in to Sutur. The agent uses the three permissions only on your instructions:');
+  expect(markup).toContain('we ask Google for the three permissions below. The sign-in also asks for your basic profile (your name, email address and profile picture), and Google shows this on its own page. Sutur does not keep this profile, and connecting Google does not sign you in to Sutur. The agent uses the three permissions only on your instructions:');
   expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account you connected. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
   expect(markup).toContain('We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
@@ -306,7 +307,7 @@ it('sends Google calendar data to the connected AI account only after a separate
 });
 
 it('never says that Sutur keeps a Google profile or signs anyone in with Google (SUTUR-1225)', () => {
-  const disclaimer = 'The sign-in also asks for your basic profile: your name, email address and profile picture. Google shows all of these on its own page. Sutur does not keep your name, email address or profile picture, and connecting Google does not sign you in to Sutur.';
+  const disclaimer = 'The sign-in also asks for your basic profile (your name, email address and profile picture), and Google shows this on its own page. Sutur does not keep this profile, and connecting Google does not sign you in to Sutur.';
   const privacy = renderToStaticMarkup(<Privacy />);
   expect(privacy).toContain(disclaimer);
   for (const markup of [privacy.replace(disclaimer, ''), ...[<DeleteAccount key="d" />, <Support key="s" />, <Terms key="t" />].map((page) => renderToStaticMarkup(page))]) {
@@ -314,6 +315,19 @@ it('never says that Sutur keeps a Google profile or signs anyone in with Google 
     expect(markup).not.toMatch(/(sign(s|ed)?|log(s|ged)?) (you )?in (to Sutur )?(with|through|using) (your )?Google/i);
     expect(markup).not.toMatch(/Google (gives|gave) us/i);
   }
+});
+
+// The text a reader sees: a block tag ends a sentence, an inline tag such as <strong> does not.
+const googleSentences = (markup: string) => markup
+  .replace(/<\/?(address|article|br|div|footer|h[1-6]|header|li|main|nav|ol|p|section|table|tbody|td|th|thead|tr|ul)\b[^>]*>/g, '\n')
+  .replace(/<[^>]*>/g, '')
+  .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+  .split(/\n|(?<=[.!?])\s+/)
+  .map((sentence) => sentence.trim())
+  .filter((sentence) => /google/i.test(sentence));
+
+it.each(pages)('%s says only the pinned sentences about Google', (path, Page) => {
+  expect(googleSentences(renderToStaticMarkup(<Page />))).toEqual(GOOGLE_SENTENCES[path]);
 });
 
 it('records the agreement to send Google data, keeps it until the account is deleted and lists it for deletion', () => {
