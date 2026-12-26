@@ -214,7 +214,7 @@ it('tells a person on the support page how to stop sending data to AI providers'
 
 it('does not tell a person on the support page that they must connect an account', () => {
   const support = renderToStaticMarkup(<Support />);
-  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. If your agent does not start to use it, choose it under <strong>Model</strong>. To stop using it, choose another model there, or remove the account.');
+  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. If your agent does not start to use it, choose it under <strong>Model</strong>. To stop using it, remove the account in the same place.');
   expect(support).not.toContain('account first');
 });
 
