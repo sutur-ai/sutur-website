@@ -135,8 +135,8 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toMatch(/We require/);
     expect(text).toContain('with zero data retention requested');
   });
-  it('sends chat content to the account the person or their organisation connects', () => {
-    expect(text).toContain('Who receives it depends on the AI account that you or your organisation connects.');
+  it('sends chat content to the account the agent uses', () => {
+    expect(text).toContain('Who receives it depends on the AI account that your agent uses.');
     expect(text).toContain('<strong>Your own account.</strong>');
     expect(text).toContain('under your or your organisation’s own agreement with it');
     expect(text).toContain('that provider’s terms and privacy policy apply to it');
@@ -148,9 +148,9 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toMatch(/only to your own/i);
     expect(text).not.toMatch(/Sutur (supplies|provides) no AI/i);
   });
-  it('names the route of content when no AI account is connected, and pins no company the config does not pin', () => {
-    expect(text).toContain('<li><strong>Sutur’s model.</strong> When neither you nor your organisation has connected an account, your organisation’s agent uses a model that Sutur supplies. Your content then goes through OpenRouter to a company that runs the model. That is a DeepSeek model, unless the agent is set to another one. Photos, screenshots and PDF pages that the agent looks at go through OpenRouter to a company that runs a Google Gemini model. OpenRouter and those companies handle this content under their own terms and privacy policies. The points below about voice, speech, web search and the command safety check apply here too.</li>');
-    expect(text).not.toMatch(/(to|by|such as) DeepSeek\b|to Google to read/);
+  it('names the route of content while no own account is in use, and no company that runs DeepSeek', () => {
+    expect(text).toContain('<li><strong>Sutur’s model.</strong> Your organisation’s agent uses a model that Sutur supplies when it is not set to use an account that you or your organisation connected: before one is connected, after you remove the one in use, or when you choose Sutur’s model in Settings. Your content then goes through OpenRouter to a company that runs the model. That is a DeepSeek model, unless the agent is set to another one. Photos, screenshots and PDF pages that the agent looks at go through OpenRouter to Google, to a Google Gemini model, unless the agent is set to another one. OpenRouter and those companies handle this content under their own terms and privacy policies. The points below about voice, speech, web search and the command safety check apply here too.</li>');
+    expect(text).not.toMatch(/(to|by|such as) DeepSeek\b|has connected an account/);
   });
   it('limits encryption claims to what the code shows', () => {
     expect(text).not.toContain('Data travels encrypted');
@@ -214,7 +214,7 @@ it('tells a person on the support page how to stop sending data to AI providers'
 
 it('does not tell a person on the support page that they must connect an account', () => {
   const support = renderToStaticMarkup(<Support />);
-  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps.');
+  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. If your agent does not start to use it, choose it under <strong>Model</strong>. To stop using it, choose another model there, or remove the account.');
   expect(support).not.toContain('account first');
 });
 
@@ -371,14 +371,21 @@ it.each(['privacy', 'terms', 'support', 'delete-account'])('the public source of
   expect(source).not.toMatch(/deploy[-_/]|recipes\/|skills\/|\.(json|py|go|ya?ml|j2)\b/);
 });
 
-it.each(pages)('%s mentions no starter or Sutur-supplied chat model', (path, Page) => {
+it.each(pages)('%s has none of the retired starter-model wording', (path, Page) => {
   const source = readFileSync(`src/app${path}/page.tsx`, 'utf8');
   for (const text of [source, renderToStaticMarkup(<Page />)]) {
     expect(text).not.toMatch(/starter/i);
     expect(text).not.toMatch(/until you connect an account/i);
     expect(text).not.toMatch(/AI provider that Sutur uses/i);
-    expect(text).not.toMatch(/Sutur[- ](supplies|supplied|provides|provided)\b[^.]*(model|AI)/i);
     expect(text).not.toMatch(/whose account the agent uses|choose to use your own plan/i);
+  }
+});
+
+// /privacy names it, pinned above (SUTUR-3708).
+it.each(pages.filter(([path]) => path !== '/privacy'))('%s names no model that Sutur supplies', (path, Page) => {
+  const source = readFileSync(`src/app${path}/page.tsx`, 'utf8');
+  for (const text of [source, renderToStaticMarkup(<Page />)]) {
+    expect(text).not.toMatch(/Sutur[- ](supplies|supplied|provides|provided)\b[^.]*(model|AI)/i);
   }
 });
 
