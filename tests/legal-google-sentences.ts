@@ -10,6 +10,7 @@ export const GOOGLE_SENTENCES: Record<string, string[]> = {
     "Google Drive files: if you connect Google through Sutur’s own Google client, the names, ids and contents of the files you pick, and of the files the agent creates",
     "Your agreement before you connect Google: if you connect Google through Sutur’s own Google client, that you agreed to send calendar events, sent emails and picked Drive files to your AI account, the version of the text you saw, and when",
     "To show that you agreed before your Google account was connected",
+    "Photos, screenshots and PDF pages that the agent looks at go through OpenRouter to Google, to a Google Gemini model, unless the agent is set to another one.",
     "Connect your own ChatGPT or Claude account, or your own API key (OpenRouter, OpenAI, Anthropic, Google, xAI, DeepSeek, Z.ai, Moonshot AI (Kimi), MiniMax or Alibaba Cloud (Qwen)).",
     "OpenRouter passes the audio to Microsoft, ElevenLabs and Google: a voice note on a server with hosted transcription, dictation by a person who speaks Lebanese Arabic on such a server, and a Rooms voice note from a person with no server of their own.",
     "Google.",
