@@ -89,7 +89,7 @@ export default function Privacy() {
     <p>Sutur&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. That covers all Google data named here: your calendar events, the emails your agent sends, and the Drive files you pick or it creates.</p>
     <p><strong>People in your organisation.</strong> In a room, every member can read what is posted there. An organisation administrator can remove any message. Your agent sees only what is addressed to it.</p>
     <p><strong>Required by law.</strong> We disclose data when the law requires it.</p>
-    <p>We don&rsquo;t share your data with anyone other than the recipients named in this section.</p>
+    <p>We don&rsquo;t share your data with anyone other than the recipients named or described in this section.</p>
 
     <h2>This website (sutur.ai)</h2>
     <p>This section covers the website at sutur.ai, not the apps. The website has no accounts, no advertising, no analytics software and no tracking software. Our code sets no cookies. The website loads its fonts and images from itself, not from another company. If you pause its animations, your browser remembers that choice on your device. That choice is not sent anywhere.</p>

@@ -127,7 +127,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   it('names every push, chat and connected-app recipient', () => {
     for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
     expect(text).not.toContain('with anyone else');
-    expect(text).toContain('anyone other than the recipients named in this section');
+    expect(text).toContain('anyone other than the recipients named or described in this section');
   });
   it('claims no contract, standard or requirement it cannot cite', () => {
     expect(text).not.toContain('agree to protect it');
