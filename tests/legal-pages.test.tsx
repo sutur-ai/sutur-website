@@ -127,7 +127,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   it('names every push, chat and connected-app recipient', () => {
     for (const name of ['Firebase Cloud Messaging', 'Browser push services', 'Mozilla', 'Discord and WhatsApp', 'Apps you connect']) expect(text).toContain(name);
     expect(text).not.toContain('with anyone else');
-    expect(text).toContain('anyone other than the recipients named in this section');
+    expect(text).toContain('anyone other than the recipients named or described in this section');
   });
   it('claims no contract, standard or requirement it cannot cite', () => {
     expect(text).not.toContain('agree to protect it');
@@ -161,10 +161,16 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   });
   it('sends only three kinds of recording to hosted transcription, whichever AI account is used', () => {
     expect(text).toContain('Only three kinds of recording go through OpenRouter, with zero data retention requested. OpenRouter passes the audio to Microsoft, ElevenLabs and Google:');
-    expect(text).toContain('DeepSeek then receives the transcript text, not the recording.');
+    expect(text).toContain('OpenRouter then passes the transcript text, not the recording, to a company that runs a DeepSeek model, also with zero data retention requested.');
     expect(text).not.toMatch(/Microsoft, ElevenLabs, Google and DeepSeek/);
     for (const kind of ['a voice note on a server with hosted transcription', 'dictation by a person who speaks Lebanese Arabic on such a server', 'a Rooms voice note from a person with no server of their own', 'This holds whichever AI account you use.']) expect(text).toContain(kind);
     expect(text).not.toContain('If your organisation turns on hosted transcription, or you speak');
+  });
+  it('names who receives the text the agent turns into speech', () => {
+    expect(text).toContain('<li><strong>Speech:</strong> when the agent turns text into speech, the text goes to Microsoft’s online read-aloud service. This holds whichever AI account you use.</li>');
+  });
+  it('names who gets a web search for each kind of account', () => {
+    expect(text).toContain('That is OpenAI if your organisation uses a ChatGPT account, and Anthropic if it uses a Claude account; otherwise it is Exa, Parallel, Firecrawl and Keenable, without your identity, except that with an xAI key the search terms go to xAI.');
   });
   it('says when a left-behind dictation clip is deleted', () => {
     expect(text).toContain('Deleted when the transcription finishes, whatever the outcome.');
