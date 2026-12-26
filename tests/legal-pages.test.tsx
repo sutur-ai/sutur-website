@@ -144,9 +144,13 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toMatch(/no responsibility/i);
   });
   it('names no model or version and never says content goes only to the person’s own account', () => {
-    expect(text).not.toMatch(/V4\.1|Flash|Gemini 3|Sutur supplies/);
+    expect(text).not.toMatch(/V4\.1|Flash|Gemini 3/);
     expect(text).not.toMatch(/only to your own/i);
     expect(text).not.toMatch(/Sutur (supplies|provides) no AI/i);
+  });
+  it('names the route of content when no AI account is connected, and pins no company the config does not pin', () => {
+    expect(text).toContain('<li><strong>Sutur’s model.</strong> When neither you nor your organisation has connected an account, your organisation’s agent uses a model that Sutur supplies. Your content then goes through OpenRouter to a company that runs the model. That is a DeepSeek model, unless the agent is set to another one. Photos, screenshots and PDF pages that the agent looks at go through OpenRouter to a company that runs a Google Gemini model. OpenRouter and those companies handle this content under their own terms and privacy policies. The points below about voice, speech, web search and the command safety check apply here too.</li>');
+    expect(text).not.toMatch(/(to|by|such as) DeepSeek\b|to Google to read/);
   });
   it('limits encryption claims to what the code shows', () => {
     expect(text).not.toContain('Data travels encrypted');
@@ -206,6 +210,12 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
 
 it('tells a person on the support page how to stop sending data to AI providers', () => {
   expect(renderToStaticMarkup(<Support />)).toContain('withdraw your permission for that phone');
+});
+
+it('does not tell a person on the support page that they must connect an account', () => {
+  const support = renderToStaticMarkup(<Support />);
+  expect(support).toContain('Until you or your organisation connects an account, your agent uses a model that Sutur supplies. To use your own account, go to <strong>Settings</strong> in the app');
+  expect(support).not.toContain('account first');
 });
 
 it('tells a person on the deletion page they can withdraw without deleting', () => {
