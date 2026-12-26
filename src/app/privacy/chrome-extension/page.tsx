@@ -55,7 +55,7 @@ export default function ExtensionPrivacy() {
           <ol>
             <li><strong>The Sutur desktop app</strong> on your computer. This is the extension&rsquo;s only connection. The extension makes no network requests of its own.</li>
             <li><strong>Your organisation&rsquo;s Sutur agent.</strong> The app sends the data to the agent on a hosted server. The server is run by Sutur with a hosting provider, or by your organisation.</li>
-            <li><strong>Your agent&rsquo;s AI model provider</strong> processes it to answer you. Depending on your setup, this is your own AI account, your organisation&rsquo;s, or one that Sutur supplies. With your own or your organisation&rsquo;s account, that provider&rsquo;s terms and privacy policy apply.</li>
+            <li><strong>Your agent&rsquo;s AI model provider</strong> processes it to answer you. This is the provider of the AI account that your agent uses, which is yours or your organisation&rsquo;s. That provider&rsquo;s terms and privacy policy apply.</li>
             <li><strong>Command safety check:</strong> where it is on, an automatic check can read some actions before the agent takes them. The check only decides whether the agent may go ahead, must ask you first, or must not do it. The provider of that check can receive an action, with its details, and your recent messages in that chat, or the instruction you approved for a scheduled job. It can also receive your rules for what the agent may do and, where a rule names another person, that person&rsquo;s recent messages. This holds whichever AI account you use.</li>
             <li>Other services the agent works with on your instruction, and authorities when the law requires it.</li>
           </ol>

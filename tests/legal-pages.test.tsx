@@ -136,6 +136,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain('with zero data retention requested');
   });
   it('sends chat content to the account the agent uses', () => {
+    expect(text).toContain('Your organisation’s agent works with the AI account that you or your organisation connected. To answer you, it sends the content of your conversations to an AI model provider.');
     expect(text).toContain('Who receives it depends on the AI account that your agent uses.');
     expect(text).toContain('<strong>Your own account.</strong>');
     expect(text).toContain('under your or your organisation’s own agreement with it');
@@ -147,10 +148,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).not.toMatch(/V4\.1|Flash|Gemini 3/);
     expect(text).not.toMatch(/only to your own/i);
     expect(text).not.toMatch(/Sutur (supplies|provides) no AI/i);
-  });
-  it('names the route of content while no own account is in use, and no company that runs DeepSeek', () => {
-    expect(text).toContain('<li><strong>Sutur’s model.</strong> Your organisation’s agent uses a model that Sutur supplies when it is not set to use an account that you or your organisation connected: before one is connected, after you remove the one in use, or when you choose Sutur’s model in Settings. Your content then goes through OpenRouter to a company that runs the model. That is a DeepSeek model, unless the agent is set to another one. Photos, screenshots and PDF pages that the agent looks at go through OpenRouter to Google, to a Google Gemini model, unless the agent is set to another one. OpenRouter and those companies handle this content under their own terms and privacy policies. The points below about voice, speech, web search and the command safety check apply here too.</li>');
-    expect(text).not.toMatch(/(to|by|such as) DeepSeek\b|has connected an account/);
+    expect(text).not.toMatch(/Gemini|(to|by|such as) DeepSeek\b|has connected an account/);
   });
   it('limits encryption claims to what the code shows', () => {
     expect(text).not.toContain('Data travels encrypted');
@@ -214,7 +212,7 @@ it('tells a person on the support page how to stop sending data to AI providers'
 
 it('does not tell a person on the support page that they must connect an account', () => {
   const support = renderToStaticMarkup(<Support />);
-  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. If your agent does not start to use it, choose it under <strong>Model</strong>. To stop using it, remove the account in the same place.');
+  expect(support).toContain('<p>Your agent works with the AI account that you or your organisation connected. To connect yours, go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. If your agent does not start to use it, choose it under <strong>Model</strong>. To stop using it, remove the account in the same place.');
   expect(support).not.toContain('account first');
 });
 
@@ -316,7 +314,7 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
   expect(markup).toContain('we ask Google for the three permissions below. The sign-in also asks for your basic profile (your name, email address and profile picture), and Google shows this on its own page. Sutur does not keep this profile, and connecting Google does not sign you in to Sutur. The agent uses the three permissions only on your instructions:');
-  expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account you connected. That account is yours, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
+  expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account your agent uses. That is an account that you or your organisation connected, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
   expect(markup).toContain('We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
@@ -381,11 +379,12 @@ it.each(pages)('%s has none of the retired starter-model wording', (path, Page) 
   }
 });
 
-// /privacy names it, pinned above (SUTUR-3708).
-it.each(pages.filter(([path]) => path !== '/privacy'))('%s names no model that Sutur supplies', (path, Page) => {
+// Sutur supplies no chat model from 1.0 (SUTUR-3574).
+it.each(pages)('%s names no model that Sutur supplies', (path, Page) => {
   const source = readFileSync(`src/app${path}/page.tsx`, 'utf8');
   for (const text of [source, renderToStaticMarkup(<Page />)]) {
     expect(text).not.toMatch(/Sutur[- ](supplies|supplied|provides|provided)\b[^.]*(model|AI)/i);
+    expect(text).not.toMatch(/Sutur(&rsquo;|’|')s model|that Sutur (supplies|provides)\b/i);
   }
 });
 
