@@ -185,7 +185,14 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
   });
   it('says what photo sorting sends, to whom, and how to turn it off', () => {
     expect(text).toContain('a small copy of each photo dated after you turned sorting on, and the names of all the albums in your list');
-    expect(text).toContain('older photos, screenshots, videos, hidden photos and your original files');
+    expect(text).toContain('older photos, videos, hidden photos, your original files, and screenshots that your iPhone marks as screenshots.');
+    expect(text).toContain('This includes pictures that you save from other apps, for example from a chat.');
+    expect(text).toContain('Photos that you take at other times wait on your iPhone and are sent later, when these conditions are met.');
+    expect(text).toContain('we can keep your agreement, but it has no effect.');
+    expect(text).toContain('no copy of the photo.');
+    expect(text).toContain('our logs contain neither.');
+    expect(text).toContain('<td>Photo copies and album names sent for sorting</td><td>Not saved. Held in memory only while the photo is handled.');
+    expect(text).toContain('<td>Your agreement to photo sorting</td><td>Until you turn sorting off, turn it on for another iPhone, or the iPhone’s sign-in is removed.');
     expect(text).toContain('photos wait for Wi-Fi unless you turn on <strong>Use mobile data</strong>');
     expect(text).toContain('That server sends them to OpenRouter, which passes them to Google.');
     expect(text).toContain('This does not mean that nothing is ever kept.');
@@ -438,7 +445,15 @@ describe('Google user data: Gmail sending and Drive files (SUTUR-3229)', () => {
   });
 
   it('describes nothing that is not built', () => {
-    // The privacy page describes photo sorting since SUTUR-3686; its own test pins what it says.
-    expect(del).not.toMatch(/photo (sorting|library)|sorts? your photos/i);
+    // Photo sorting is described since SUTUR-3686. Only its section, table rows and withdraw item are exempt.
+    const photoSorting = [
+      /<p><strong>Photo sorting \(iPhone app\)\.<\/strong>(?:(?!<\/p>).)*<\/p><ul>(?:(?!<\/ul>).)*<\/ul>/,
+      '<tr><td><strong>New photos</strong> (iPhone app, only if you turn on photo sorting): a small copy of each new photo, and the names of the albums in your list</td><td>To put each new photo in one of your albums</td></tr>',
+      '<tr><td>Photo copies and album names sent for sorting</td><td>Not saved. Held in memory only while the photo is handled. See Photo sorting above for what the receiving companies may keep.</td></tr>',
+      '<tr><td>Your agreement to photo sorting</td><td>Until you turn sorting off, turn it on for another iPhone, or the iPhone’s sign-in is removed. On an iPhone not used for 30 days it can stay longer, but it has no effect.</td></tr>',
+      '<li><strong>Photo sorting</strong> (iPhone app): turn off <strong>Sort my new photos</strong>. See Photo sorting above.</li>',
+    ];
+    const rest = photoSorting.reduce<string>((page, part) => page.replace(part, ''), privacy);
+    expect(rest + del).not.toMatch(/photo (sorting|library)|sorts? your photos/i);
   });
 });
