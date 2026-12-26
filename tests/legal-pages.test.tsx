@@ -166,6 +166,9 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     for (const kind of ['a voice note on a server with hosted transcription', 'dictation by a person who speaks Lebanese Arabic on such a server', 'a Rooms voice note from a person with no server of their own', 'This holds whichever AI account you use.']) expect(text).toContain(kind);
     expect(text).not.toContain('If your organisation turns on hosted transcription, or you speak');
   });
+  it('names who receives the text the agent turns into speech', () => {
+    expect(text).toContain('<li><strong>Speech:</strong> when the agent turns text into speech, the text goes to Microsoft’s online read-aloud service. This holds whichever AI account you use.</li>');
+  });
   it('says when a left-behind dictation clip is deleted', () => {
     expect(text).toContain('Deleted when the transcription finishes, whatever the outcome.');
     expect(text).toContain('deleted at the next dictation on that server, if it is more than 10 minutes old');
