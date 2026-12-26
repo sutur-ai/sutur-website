@@ -214,7 +214,7 @@ it('tells a person on the support page how to stop sending data to AI providers'
 
 it('does not tell a person on the support page that they must connect an account', () => {
   const support = renderToStaticMarkup(<Support />);
-  expect(support).toContain('Until you or your organisation connects an account, your agent uses a model that Sutur supplies. To use your own account, go to <strong>Settings</strong> in the app');
+  expect(support).toContain('<p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps.');
   expect(support).not.toContain('account first');
 });
 

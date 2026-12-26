@@ -24,7 +24,7 @@ export default function Support() {
     <h3>What can the agent do for me?</h3>
     <p>It works for you in chat. It can make pages, keep notes in its wiki, read and schedule your calendar, work in apps you connect, and take dictation and voice notes. For many actions it asks you first, and your own rules decide which ones it may take without asking.</p>
     <h3>Connect my own ChatGPT or Claude account.</h3>
-    <p>Until you or your organisation connects an account, your agent uses a model that Sutur supplies. To use your own account, go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. To stop using it, remove the account in the same place.</p>
+    <p>Go to <strong>Settings</strong> in the app, add your account and follow the sign-in steps. To stop using it, remove the account in the same place.</p>
     <h3>How do I connect or disconnect an app or calendar?</h3>
     <p>Use the connections in Settings. Disconnecting removes what Sutur holds for that connection. To cancel the access fully, also revoke it in that service&rsquo;s own security settings.</p>
     <h3>Stop sending my data to AI providers.</h3>
