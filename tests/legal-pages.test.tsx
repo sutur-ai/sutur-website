@@ -329,7 +329,7 @@ it.each(pages)('%s links only the role mailbox', (_path, Page) => {
 it('sends Google calendar data to the connected AI account only after a separate agreement, with training off', () => {
   const markup = renderToStaticMarkup(<Privacy />);
   expect(markup).toContain('we ask Google for the three permissions below. The sign-in also asks for your basic profile (your name, email address and profile picture), and Google shows this on its own page. Sutur does not keep this profile, and connecting Google does not sign you in to Sutur. The agent uses the three permissions only on your instructions:');
-  expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick are sent to the AI provider behind the AI account your agent uses. That is an account that you or your organisation connected, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
+  expect(markup).toContain('Sutur shows you a separate screen and asks you to agree that your calendar events, the emails your agent sends and the Drive files you pick or it creates are sent to the AI provider behind the AI account your agent uses. That is an account that you or your organisation connected, and its provider’s terms apply to it. Google doesn’t allow this data to be used to train AI models, so we ask you to confirm that training is turned off in that account. We don’t use Google user data to train AI models. Separately, when what the command safety check reads contains calendar, email or Drive file details, we send them to OpenRouter and Parasail too, only for that check.');
   expect(markup).toContain('We don’t sell Google user data or use it for advertising, and people at Sutur don’t read it unless you ask us to, it is needed for security, or the law requires it.');
   expect(markup).not.toContain('don’t let that provider train');
   expect(markup).not.toContain('sends them only to the recipients named in this section');
@@ -361,10 +361,10 @@ it.each(pages)('%s says only the pinned sentences about Google', (path, Page) =>
 
 it('records the agreement to send Google data, keeps it until the account is deleted and lists it for deletion', () => {
   const privacy = renderToStaticMarkup(<Privacy />);
-  expect(privacy).toContain('<strong>Your agreement before you connect Google</strong>: if you connect Google through Sutur’s own Google client, that you agreed to send calendar events, sent emails and picked Drive files to your AI account, the version of the text you saw, and when');
+  expect(privacy).toContain('<strong>Your agreement before you connect Google</strong>: if you connect Google through Sutur’s own Google client, that you agreed to send calendar events, sent emails and picked or new Drive files to your AI account, the version of the text you saw, and when');
   expect(privacy).toContain('To show that you agreed before your Google account was connected');
   expect(privacy).toContain('<td>Your agreement before you connect Google (that you agreed, the text version and when)</td><td>Until your account is deleted</td>');
-  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events, sent emails and picked Drive files to your AI account.</li>');
+  expect(renderToStaticMarkup(<DeleteAccount />)).toContain('<li>Your record of agreeing to send calendar events, sent emails and picked or new Drive files to your AI account.</li>');
 });
 
 it('discloses the command safety check, what it receives and who receives it', () => {
