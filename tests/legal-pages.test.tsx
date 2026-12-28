@@ -189,6 +189,7 @@ describe('privacy policy (App Store guideline 5.1.1(i))', () => {
     expect(text).toContain('This includes pictures that you save from other apps, for example from a chat.');
     expect(text).toContain('<strong>What is sent:</strong> a small copy of each photo dated after you turned sorting on, and the names of all the albums in your list. This includes pictures that you save from other apps, for example from a chat. If you use iCloud Shared Photo Library, new photos that other people add to it can be sent too.');
     expect(text).toContain('Photos that you take at other times wait on your iPhone and are sent later, when these conditions are met.');
+    expect(text).toContain('But if you withdraw your permission for AI providers, or sorting stops until you agree again, photos not sent by then, and photos that you take before sorting starts again, are never sent.');
     expect(text).toContain('we can keep your agreement, but it has no effect.');
     expect(text).toContain('no copy of the photo.');
     expect(text).toContain('our logs contain neither.');
