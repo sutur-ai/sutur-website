@@ -15,7 +15,7 @@ const css = readFileSync(new URL('../src/components/capabilities/Hub.module.css'
 describe('hub visual', () => {
   it('connects all eight approved apps to the core at the approved positions', () => {
     const markup = render();
-    expect(markup).toContain('role="img" aria-label="Rafic at the centre, connected to Outlook, Teams, HubSpot, Odoo, Drive, Slack, Jira and Gmail"');
+    expect(markup).toContain('role="img" aria-label="Sutur at the centre, connected to Outlook, Teams, HubSpot, Odoo, Drive, Slack, Jira and Gmail"');
     const nodes = [...markup.matchAll(/<div class="[^\"]*node[^\"]*" style="([^\"]+)"><img[^>]*src="([^\"]+)"/g)];
     const expected = [
       ['microsoftoutlook', 16, 20, '0s'], ['microsoft-teams', 50, 12, '-1s'],

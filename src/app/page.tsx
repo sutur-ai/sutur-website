@@ -20,7 +20,7 @@ export default function Home() {
       <SectionShell id="book" className="booking-section"><div className="wrap">
         <Booking>
         <div className="sec-head"><div className="label"><b>06</b> Book a demo</div>
-          <h2 className="h-section">See Rafic do your <span className="nowrap">work<span className="dot">.</span></span></h2>
+          <h2 className="h-section">See Sutur do your <span className="nowrap">work<span className="dot">.</span></span></h2>
           <p className="lead">Thirty minutes, one real task from your week, done live on the tools you already use.</p>
         </div>
         </Booking>

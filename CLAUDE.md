@@ -24,7 +24,7 @@ Work here is tracked at `sutur-ai.atlassian.net`, project **SUTUR**. Two rules,
 and you need both:
 
 - Single-ticket branch: `SUTUR-<n>-<short-slug>` (no prefix)
-- Multi-ticket integration branch: `feature/<slug>`, such as `feature/rafic-landing`
+- Multi-ticket integration branch: `feature/<slug>`, such as `feature/sutur-landing`
 - PR title:    `SUTUR-<n>: <what changed>`
 
 Jira's GitHub app links branches by branch name and pull requests by title — and

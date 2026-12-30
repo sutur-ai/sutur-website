@@ -15,7 +15,7 @@ const preview = {
   type: 'image/jpeg',
   width: 1200,
   height: 630,
-  alt: 'Rafic by Sutur: Rafic does the work. You approve what matters.',
+  alt: 'Sutur does the work. You approve what matters.',
 };
 
 describe('link-preview metadata', () => {

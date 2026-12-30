@@ -4,7 +4,7 @@ test('hero autoplays, pauses off screen, and resumes to approval', async ({ page
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const app = page.getByRole('region', { name: 'The Rafic app at work' });
+  const app = page.getByRole('region', { name: 'The Sutur app at work' });
   await expect(app).toHaveAttribute('data-step', '1');
   await page.locator('footer').scrollIntoViewIfNeeded();
   await expect(app).toHaveClass(/idle/);
@@ -15,7 +15,7 @@ test('hero autoplays, pauses off screen, and resumes to approval', async ({ page
   await expect(app.getByRole('button', { name: 'Approve', exact: true })).toBeVisible({ timeout: 7000 });
   await app.getByRole('button', { name: 'Approve', exact: true }).click();
   await expect(app.getByRole('status')).toHaveText('Approved · 6 reminders sent');
-  await expect(app.getByText('Message Rafic', { exact: true })).toBeVisible();
+  await expect(app.getByText('Message Sutur', { exact: true })).toBeVisible();
   await app.getByRole('button', { name: 'Play again' }).click();
   await expect(app).toHaveAttribute('data-step', '0');
 });
@@ -25,7 +25,7 @@ for (const width of [390, 1440]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const app = page.getByRole('region', { name: 'The Rafic app at work' });
+    const app = page.getByRole('region', { name: 'The Sutur app at work' });
     await app.scrollIntoViewIfNeeded();
     if (width === 390) await expect(app.locator('aside')).toBeHidden();
     else await expect(app.locator('aside')).toBeVisible();

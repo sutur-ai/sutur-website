@@ -15,18 +15,18 @@ const css = readFileSync(new URL('../src/components/capabilities/NightShift.modu
 describe('night shift visual', () => {
   it('renders the approved overnight sequence and morning brief verbatim', () => {
     const markup = render();
-    expect(markup).toContain('role="img" aria-label="Overnight, Rafic logs orders, matches payments, reads supplier replies and drafts follow-ups, then sends a morning brief"');
-    expect(markup).toContain('Rafic&#x27;s night shift');
+    expect(markup).toContain('role="img" aria-label="Overnight, Sutur logs orders, matches payments, reads supplier replies and drafts follow-ups, then sends a morning brief"');
+    expect(markup).toContain('Sutur&#x27;s night shift');
     expect(markup).toContain('You: offline');
     const rows = markup.split(`<div class="${styles.frow}"`).slice(1);
     expect(rows).toHaveLength(6);
     [
-      ['18:00', '0s', 'You log off', 'Rafic picks up tonight&#x27;s schedule'],
+      ['18:00', '0s', 'You log off', 'Sutur picks up tonight&#x27;s schedule'],
       ['19:00', '1.2s', 'Logged today&#x27;s 86 orders', 'Shopify to your ERP'],
       ['22:30', '2.4s', 'Matched 41 payments to invoices', '2 didn&#x27;t match, flagged for you'],
       ['02:00', '3.6s', 'Read 12 supplier replies', 'One delivery moved to Thursday'],
       ['05:30', '4.8s', 'Drafted 3 client follow-ups', 'Waiting for your yes'],
-      ['07:30', '6s', 'Good morning, Maya. 3 things need you.', 'Your brief is ready in Rafic'],
+      ['07:30', '6s', 'Good morning, Maya. 3 things need you.', 'Your brief is ready in Sutur'],
     ].forEach(([time, delay, text, sub], index) => {
       for (const copy of [time, text, sub]) expect(rows[index]).toContain(copy);
       expect(rows[index]).toContain(`style="animation-delay:${delay}"`);

@@ -19,8 +19,8 @@ function AppCards({ apps, duplicate = false, loading }: { apps: readonly App[]; 
 export function AppsStrip() {
   const { ref, inView } = useInView<HTMLElement>();
 
-  return <section ref={ref} className={`${styles.apps}${inView ? '' : ' idle'}`} aria-label="Apps Rafic works with">
-    <p className={styles['apps-k']}>Office, finance, sales, design, video, 3D. If your team works in it, Rafic can too.</p>
+  return <section ref={ref} className={`${styles.apps}${inView ? '' : ' idle'}`} aria-label="Apps Sutur works with">
+    <p className={styles['apps-k']}>Office, finance, sales, design, video, 3D. If your team works in it, Sutur can too.</p>
     {[APP_ROW_1, APP_ROW_2].map((apps, index) => <div className={styles.marq} key={index}>
       <div className={`${styles.track}${index === 1 ? ` ${styles.rev}` : ''}`}>
         <AppCards apps={apps} loading={index === 0 ? 'eager' : 'lazy'} />
@@ -28,7 +28,7 @@ export function AppsStrip() {
       </div>
     </div>)}
     <div className={`${styles['apps-foot']} wrap`}>
-      <span className={styles.any}><span className={styles['any-plus']} aria-hidden="true">+</span>Any app with an API. Rafic proposes the connection, you approve it.</span>
+      <span className={styles.any}><span className={styles['any-plus']} aria-hidden="true">+</span>Any app with an API. Sutur proposes the connection, you approve it.</span>
     </div>
   </section>;
 }

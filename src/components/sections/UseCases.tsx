@@ -18,7 +18,7 @@ export function UseCases() {
     <div id="team-asks" className={styles.asks} aria-live="polite" aria-atomic="true">
       {SX_TEAMS[team].asks.map(ask => <div key={ask.q} className={styles.ask}>
         <p className={styles['ask-q']}>“{ask.q}”</p>
-        <div className={styles['ask-uses']}>Rafic uses {ask.apps.map(app => <span key={app} className={styles.pill}>{app}</span>)}</div>
+        <div className={styles['ask-uses']}>Sutur uses {ask.apps.map(app => <span key={app} className={styles.pill}>{app}</span>)}</div>
       </div>)}
     </div>
   </div></SectionShell>;

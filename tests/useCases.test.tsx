@@ -20,7 +20,7 @@ it('offers all five teams and initially shows three Operations quotes with their
     expect(markup).toContain(`“${ask.q}”`);
     for (const app of ask.apps) expect(markup).toContain(`>${app}</span>`);
   }
-  expect(markup.match(/Rafic uses/g)).toHaveLength(3);
+  expect(markup.match(/Sutur uses/g)).toHaveLength(3);
   expect(markup).toContain('id="team-asks"');
   expect(markup).toContain('aria-live="polite" aria-atomic="true"');
 });

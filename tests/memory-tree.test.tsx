@@ -19,7 +19,7 @@ afterEach(() => { region.inView = false; vi.clearAllMocks(); });
 describe('memory tree', () => {
   it('exposes the approved image description and reserves the root icon size', () => {
     const markup = render();
-    expect(markup).toContain('role="img" aria-label="A tree: Rafic at the top, three decisions below it. From each decision Rafic learns something and files it into its memory: a new skill, a new habit and a new reminder"');
+    expect(markup).toContain('role="img" aria-label="A tree: Sutur at the top, three decisions below it. From each decision Sutur learns something and files it into its memory: a new skill, a new habit and a new reminder"');
     expect(markup).toContain('src="/brand/design-system/sutur-icon-soft.webp" width="140" height="168" alt=""');
     expect(markup.match(/<svg[^>]+aria-hidden="true"/g)).toHaveLength(9);
   });
@@ -38,7 +38,7 @@ describe('memory tree', () => {
       'Closed September&#x27;s books in 5 steps', 'Learned a skill',
       'Sent the Beit Mery quote as a PDF, in French', 'Learned a habit',
       'Wrote your brief on Monday morning', 'Learned a routine',
-      'Rafic&#x27;s memory', 'Only yours',
+      'Sutur&#x27;s memory', 'Only yours',
     ]) expect(markup).toContain(text);
     const columns = markup.split(/<div class="[^"]*mem-col-h[^"]*">/).slice(1);
     expect(columns).toHaveLength(3);

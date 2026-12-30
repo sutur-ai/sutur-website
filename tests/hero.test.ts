@@ -32,7 +32,7 @@ for (const scenario of Object.keys(SX_SCEN) as HeroScenarioId[]) {
       expect(heroView(state, false).busy).toBe(true);
       expect(heroReducer(state, { type: 'tick' })).toBe(state);
       const approved = heroReducer(state, { type: 'approve', reduced: false });
-      expect(heroView(approved, false)).toMatchObject({ doneLine: S.doneLine, doneText: S.done, showApproval: false, busy: false, compText: 'Message Rafic' });
+      expect(heroView(approved, false)).toMatchObject({ doneLine: S.doneLine, doneText: S.done, showApproval: false, busy: false, compText: 'Message Sutur' });
       const denied = heroReducer(state, { type: 'deny', reduced: false });
       expect(heroView(denied, false)).toMatchObject({ doneLine: 'Denied · nothing was sent', doneText: 'Understood. The drafts stay in your mailbox if you change your mind.', showApproval: false, busy: false });
       const replay = heroReducer(approved, { type: 'play', scenario });
@@ -45,7 +45,7 @@ for (const scenario of Object.keys(SX_SCEN) as HeroScenarioId[]) {
         const decided = heroReducer(state, { type, reduced: true });
         const reducedView = heroView(decided, true);
         expect(heroView(decided, false)).toEqual(reducedView);
-        expect(heroView(decided, false)).toMatchObject({ answered: true, tracing: false, showApproval: false, busy: false, compText: 'Message Rafic' });
+        expect(heroView(decided, false)).toMatchObject({ answered: true, tracing: false, showApproval: false, busy: false, compText: 'Message Sutur' });
         expect(heroReducer(decided, { type: 'tick' })).toBe(decided);
       }
     });
@@ -96,7 +96,7 @@ it('renders exact copy, semantic table headers, keyboard buttons and a reduced-m
   expect(markup).toContain('href="#book"');
   expect(markup).toContain('href="#what"');
   expect(markup).toContain('<span class="nowrap">matters<span class="dot">.</span></span>');
-  expect(markup).toContain('aria-label="The Rafic app at work"');
+  expect(markup).toContain('aria-label="The Sutur app at work"');
   expect(markup).toContain('aria-pressed="true"');
   expect(markup.match(/aria-pressed="false"/g)).toHaveLength(2);
   expect(markup).toContain('Thought for 3s');
@@ -105,5 +105,5 @@ it('renders exact copy, semantic table headers, keyboard buttons and a reduced-m
   expect(markup.match(/<button type="button"/g)).toHaveLength(5);
   expect(markup).toContain('Deny</button>');
   expect(markup).toContain('Approve</button>');
-  expect(markup).toContain('Rafic can make mistakes. Check anything important.');
+  expect(markup).toContain('Sutur can make mistakes. Check anything important.');
 });

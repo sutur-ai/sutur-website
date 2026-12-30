@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 const links = [
-  ['what', 'What Rafic does'], ['teams', 'Use cases'], ['control', 'Control'],
+  ['what', 'What Sutur does'], ['teams', 'Use cases'], ['control', 'Control'],
   ['start', 'How you start'], ['faq', 'FAQ'],
 ];
 export function Header() {
