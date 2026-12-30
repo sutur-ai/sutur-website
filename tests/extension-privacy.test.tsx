@@ -55,9 +55,8 @@ describe('/privacy/chrome-extension', () => {
     expect(article).toContain('your download’s address and its file path on your computer can be sent, and your file can be removed');
   });
 
-  it('says the AI provider is the one of the connected account, and names no model that Sutur supplies', () => {
-    expect(article).toContain('processes it to answer you. This is the provider of the AI account that your agent uses, which is yours or your organisation’s. That provider’s terms and privacy policy apply.</li>');
-    expect(article).not.toContain('Sutur supplies');
+  it('says that the AI account can be one that Sutur supplies', () => {
+    expect(article).toContain('this is your own AI account, your organisation’s, or one that Sutur supplies.');
   });
 
   it('names no AI provider and carries no draft note', () => {

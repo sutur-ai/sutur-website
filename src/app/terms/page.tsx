@@ -6,7 +6,7 @@ export const metadata = pageMetadata({ path: '/terms', title: 'Terms of Service'
 
 export default function Terms() {
   return <LegalPage title="Sutur Terms of Service">
-    <p>Effective <time dateTime="2026-12-22">22 December 2026</time></p>
+    <p>Effective <time dateTime="2026-12-30">30 December 2026</time></p>
     <p>These Terms of Service (&ldquo;Terms&rdquo;) govern your use of <strong>Sutur</strong>, our AI assistant, and the Sutur website at <Link href="/">sutur.ai</Link>, provided by <strong>{COMPANY}</strong> (&ldquo;Sutur&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By using Sutur or the website, you agree to these Terms. If you use Sutur on behalf of a company, you agree to them on that company&rsquo;s behalf.</p>
 
     <h2>The service</h2>
