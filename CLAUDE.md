@@ -35,7 +35,7 @@ link just never appears.
 Use **SUTUR** keys, never SALES ones. `SALES` is a Jira business project with no
 development panel, so a `SALES-n` key in a branch renders nowhere.
 
-Label website work `client-internal`.
+Label website work `internal-ops`.
 
 ## What this repo is
 
